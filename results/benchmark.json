@@ -129,6 +129,27 @@
         "context_limit": 11,
         "output_limit": 1
       }
+    },
+    "repair_b191": {
+      "n": 450,
+      "success": 263,
+      "success_rate": 0.5844444444444444,
+      "success_wilson_95": [
+        0.5383839776730285,
+        0.6290753818078919
+      ],
+      "coverage": 0.7633333333333336,
+      "mean_assistant_tokens": 457.7422222222222,
+      "tool_calls": 2700,
+      "invalid_calls": 119,
+      "invalid_rate": 0.04407407407407407,
+      "endings": {
+        "turn_limit": 197,
+        "customer_end": 232,
+        "context_limit": 4,
+        "tool_loop": 15,
+        "output_limit": 2
+      }
     }
   },
   "paired_vs_sft": {
@@ -168,5 +189,12 @@
     "lost": 38,
     "exact_mcnemar_p": 0.9099464518745243,
     "same_opening": 426
+  },
+  "repair_b191_vs_b151": {
+    "gained": 39,
+    "lost": 32,
+    "exact_mcnemar_p": 0.4766877934342755,
+    "same_opening": 428,
+    "caveat": "Same 450 IDs, reward scorer and virtual batch partitions; single GPU sequential, prior run used three concurrent GPUs."
   }
 }

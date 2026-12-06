@@ -10,9 +10,9 @@ import matplotlib.pyplot as plt
 def main():
     folder = Path(__file__).resolve().parents[1] / "results"
     report = json.loads((folder / "benchmark.json").read_bytes())
-    names = ("official_qwen3_06b", "sft", report["selection"])
+    names = ("official_qwen3_06b", "sft", report["selection"], "repair_b191")
     rows = [report["models"][name] for name in names]
-    fig, ax = plt.subplots(figsize=(8.7, 3.6), layout="constrained")
+    fig, ax = plt.subplots(figsize=(10.2, 3.8), layout="constrained")
     fig.patch.set_facecolor("#ffffff")
     ax.set_facecolor("#ffffff")
     x = list(range(len(rows)))
@@ -24,7 +24,7 @@ def main():
         bars = ax.bar([i + (index - 0.5) * .27 for i in x], values,
                       width=.23, label=label, color=color, zorder=3)
         ax.bar_label(bars, labels=[f"{v:.2f}%" for v in values], padding=4, fontsize=10, color="#182230")
-    ax.set_xticks(x, ["Qwen3-0.6B", "Full SFT", "Dev-selected GRPO"], fontsize=11)
+    ax.set_xticks(x, ["Qwen3-0.6B", "Full SFT", "Dev-selected GRPO\ncompletion40 · B151", "Later repair branch\nB191"], fontsize=10)
     ax.set_ylim(0, 100)
     ax.set_yticks([0, 25, 50, 75, 100], ["0%", "25%", "50%", "75%", "100%"])
     ax.tick_params(length=0, pad=8, labelcolor="#344054")

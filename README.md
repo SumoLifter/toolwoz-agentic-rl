@@ -4,9 +4,9 @@
 
 A **Qwen3-0.6B** travel customer-service agent trained with full-parameter SFT and online LoRA-GRPO. A separate **Qwen3-8B** plays the customer. It responds to the assistant, clarifies missing details and can change the request as bookings progress. The assistant updates its plan after both customer messages and tool responses.
 
-On the same 450 official ToolWOZ test tasks, whole-task success was **2.22% → 25.56% → 54.22%** across the original model, SFT and the development-selected GRPO checkpoint. Mean goal completion was **12.74% → 51.26% → 73.15%**.
+On the same 450 official ToolWOZ test tasks, whole-task success was **2.22% → 25.56% → 54.22%** across the original model, SFT and the development-selected GRPO checkpoint. Mean goal completion was **12.74% → 51.26% → 73.15%**. A later, separately tested repair-reward checkpoint reached **58.44%** success and **76.33%** mean goal completion.
 
-![Whole-task success and mean goal completion for the original model, SFT, and development-selected GRPO on 450 ToolWOZ tasks](results/benchmark.png)
+![Whole-task success and mean goal completion for the original model, SFT, dev-selected GRPO and later repair checkpoint on 450 ToolWOZ tasks](results/benchmark.png)
 
 ## What was trained
 
@@ -32,8 +32,11 @@ The rollout loop, GRPO objective and rewards are in [rollout.py](src/rollout.py)
 | GRPO · Strict penalties, batch 100 | 254/450 | 56.44% | 74.31% | 174/2,741 |
 | GRPO · Repair reward, batch 151 | 256/450 | 56.89% | 75.33% | 136/2,817 |
 | **GRPO · 40% whole-task reward, batch 151** | **244/450** | **54.22%** | **73.15%** | **118/2,843** |
+| GRPO · Repair reward, batch 191 (later test) | 263/450 | 58.44% | 76.33% | 119/2,700 |
 
-Whole-task success means the upstream evaluator matched every tool goal. Goal completion averages the fraction of matched goals by task. All six runs used the same Qwen3-8B customer, greedy decoding and the same budgets. The original model hit the 128-token single-action limit on 135 tasks. There was one run per checkpoint. Scores depend on the simulator and decoding budget, and tool-goal success covers only part of customer-facing answer quality.
+Whole-task success means the upstream evaluator matched every tool goal. Goal completion averages the fraction of matched goals by task. All runs used the same Qwen3-8B customer, greedy decoding and the same budgets. The original model hit the 128-token single-action limit on 135 tasks. There was one run per checkpoint. Scores depend on the simulator and decoding budget, and tool-goal success covers only part of customer-facing answer quality.
+
+The later repair B191 test used the same 450 task IDs, evaluator, decoding settings and task batches, but ran those batches sequentially on one GPU; the earlier tests used three GPUs concurrently. Compared with repair B151, it gained 39 tasks and lost 32 (net +7; exact McNemar p=0.477). Customer openings matched in 428/450 tasks, but later customer messages can change with the assistant's actions. This is an observed result, not evidence that the gain is statistically reliable or caused solely by continued training. B191 was tested later at the user's request; the original development-selected checkpoint remains completion40 B151, and test results are not used for checkpoint selection.
 
 ## Run it
 
