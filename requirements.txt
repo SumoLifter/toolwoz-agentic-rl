@@ -1,0 +1,9 @@
+# Install CUDA PyTorch and vLLM in the policy and customer environments
+# respectively. See docs/reproduce.md.
+transformers==4.51.3
+peft==0.21.2
+numpy>=1.26,<3
+pandas>=2.2,<4
+scipy>=1.13,<2
+requests>=2.32,<3
+PyYAML>=6,<7

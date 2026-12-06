@@ -1,0 +1,17 @@
+/runs/
+/data/
+/upstream/
+/models/
+/outputs/
+__pycache__/
+*.py[cod]
+*.log
+*.partial
+*.safetensors
+*.pt
+*.bin
+*.zip
+*.tar
+*.tar.gz
+.env
+.env.*

@@ -1,0 +1,42 @@
+# ToolWOZ Agentic RL
+
+[简体中文](README.zh-CN.md) · [Reproduction guide](docs/reproduce.md) · [Aggregate results](results/benchmark.json)
+
+A **Qwen3-0.6B** travel customer-service agent trained with full-parameter SFT and online LoRA-GRPO. A separate **Qwen3-8B** plays the customer. It responds to the assistant, clarifies missing details and can change the request as bookings progress. The assistant updates its plan after both customer messages and tool responses.
+
+On the same 450 official ToolWOZ test tasks, whole-task success was **2.22% → 25.56% → 54.22%** across the original model, SFT and the development-selected GRPO checkpoint. Mean goal completion was **12.74% → 51.26% → 73.15%**.
+
+![Whole-task success and mean goal completion for the original model, SFT, and development-selected GRPO on 450 ToolWOZ tasks](results/benchmark.png)
+
+## What was trained
+
+- **SFT.** Replay the released demonstration tool calls against the simulator. Train on assistant tokens from 630 scenarios and select the epoch on a separate set of 48.
+- **Online GRPO.** Place one policy replica on each of three V100s and the customer server on a fourth. Each batch contains eight tasks and four independently sampled dialogues per task. The selected checkpoint's training lineage used 1,208 distinct tasks and 4,832 rollouts.
+- **Reward.** Normalize task outcomes within each four-dialogue group. Mask the customer and tool observations out of the policy loss. Apply local advantage adjustments to failed or repetitive actions. The selected reward uses 60% goal completion and 40% whole-task success, with the strict action penalties.
+
+The rollout loop, GRPO objective and rewards are in [rollout.py](src/rollout.py), [objective.py](src/objective.py) and [rewards.py](src/rewards.py).
+
+## What changed during the experiment
+
+1. **A good overall score could reinforce a bad tool call.** A successful dialogue can still contain repeated calls. At batch 24, two arms started from the same adapter with the same task order and reset AdamW. The new arm added a whole-task bonus and penalized adjacent calls with identical arguments and results. At batch 63, success on 64 fixed development tasks went from **30/64 to 36/64** and duplicate calls from **195/469 (41.6%) to 56/391 (14.3%)**. Both changes were tested together. The paired success comparison had 10 gains and 4 losses (exact McNemar p=0.180).
+2. **Fewer training errors did not guarantee better development results.** Adding invalid-call penalties alone reduced training invalid calls from 736 to 666, while the same 64-task development set still recorded eight invalid calls and success fell from 43 to 40. The strict branch also penalized selected stalled searches and bookings. A further branch distinguished resending a rejected action from repairs verified by the tool response.
+3. **The final choice came from development.** The 60/40 completion-weight checkpoint solved 45/64 development tasks with 83.98% mean goal completion. It was selected before the official test. The repair and strict branches later differed by two test successes (256 vs. 254, paired p=0.910).
+
+## Official ToolWOZ test
+
+| Checkpoint | Tasks solved | Success | Mean goal completion | Invalid calls / all calls |
+| --- | ---: | ---: | ---: | ---: |
+| Qwen3-0.6B | 10/450 | 2.22% | 12.74% | 551/1,476 |
+| Full-parameter SFT | 115/450 | 25.56% | 51.26% | 182/3,231 |
+| GRPO · Original reward, batch 95 | 235/450 | 52.22% | 71.81% | 229/2,936 |
+| GRPO · Strict penalties, batch 100 | 254/450 | 56.44% | 74.31% | 174/2,741 |
+| GRPO · Repair reward, batch 151 | 256/450 | 56.89% | 75.33% | 136/2,817 |
+| **GRPO · 40% whole-task reward, batch 151** | **244/450** | **54.22%** | **73.15%** | **118/2,843** |
+
+Whole-task success means the upstream evaluator matched every tool goal. Goal completion averages the fraction of matched goals by task. All six runs used the same Qwen3-8B customer, greedy decoding and the same budgets. The original model hit the 128-token single-action limit on 135 tasks. There was one run per checkpoint. Scores depend on the simulator and decoding budget, and tool-goal success covers only part of customer-facing answer quality.
+
+## Run it
+
+The [reproduction guide](docs/reproduce.md) covers the pinned upstream download, leakage checks, training, customer serving and evaluation. The release contains training and evaluation code and aggregate results. Retrieve the dataset and model weights from their upstream sources.
+
+ToolWOZ and its simulator are from [Sparse Rewards Can Self-Train Dialogue Agents](https://aclanthology.org/2025.findings-acl.1302/) and the [official ToolWOZ repository](https://github.com/asappresearch/josh-llm-simulation-training).

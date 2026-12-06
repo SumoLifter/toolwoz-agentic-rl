@@ -1,0 +1,172 @@
+{
+  "test_count": 450,
+  "policy": "Qwen/Qwen3-0.6B",
+  "customer": "Qwen/Qwen3-8B",
+  "selection": "completion40_b151",
+  "models": {
+    "official_qwen3_06b": {
+      "n": 450,
+      "success": 10,
+      "success_rate": 0.022222222222222223,
+      "success_wilson_95": [
+        0.012114589193206515,
+        0.04041798216474323
+      ],
+      "coverage": 0.12740740740740736,
+      "mean_assistant_tokens": 406.14444444444445,
+      "tool_calls": 1476,
+      "invalid_calls": 551,
+      "invalid_rate": 0.37330623306233063,
+      "endings": {
+        "turn_limit": 235,
+        "output_limit": 135,
+        "customer_end": 57,
+        "tool_loop": 22,
+        "context_limit": 1
+      }
+    },
+    "sft": {
+      "n": 450,
+      "success": 115,
+      "success_rate": 0.25555555555555554,
+      "success_wilson_95": [
+        0.2174426311021655,
+        0.2978065914530646
+      ],
+      "coverage": 0.5125925925925929,
+      "mean_assistant_tokens": 368.1066666666667,
+      "tool_calls": 3231,
+      "invalid_calls": 182,
+      "invalid_rate": 0.05632930981120396,
+      "endings": {
+        "turn_limit": 130,
+        "tool_loop": 221,
+        "customer_end": 94,
+        "context_limit": 3,
+        "output_limit": 2
+      }
+    },
+    "original_b95": {
+      "n": 450,
+      "success": 235,
+      "success_rate": 0.5222222222222223,
+      "success_wilson_95": [
+        0.4760783302551584,
+        0.5679899222398207
+      ],
+      "coverage": 0.7181481481481482,
+      "mean_assistant_tokens": 431.32444444444445,
+      "tool_calls": 2936,
+      "invalid_calls": 229,
+      "invalid_rate": 0.07799727520435967,
+      "endings": {
+        "turn_limit": 200,
+        "customer_end": 200,
+        "tool_loop": 43,
+        "context_limit": 6,
+        "output_limit": 1
+      }
+    },
+    "strict_b100": {
+      "n": 450,
+      "success": 254,
+      "success_rate": 0.5644444444444444,
+      "success_wilson_95": [
+        0.5182785297473238,
+        0.6095194024881154
+      ],
+      "coverage": 0.7431481481481482,
+      "mean_assistant_tokens": 425.8066666666667,
+      "tool_calls": 2741,
+      "invalid_calls": 174,
+      "invalid_rate": 0.06348048157606713,
+      "endings": {
+        "turn_limit": 183,
+        "customer_end": 233,
+        "context_limit": 4,
+        "tool_loop": 29,
+        "output_limit": 1
+      }
+    },
+    "repair_b151": {
+      "n": 450,
+      "success": 256,
+      "success_rate": 0.5688888888888889,
+      "success_wilson_95": [
+        0.522739896466748,
+        0.6138716862676872
+      ],
+      "coverage": 0.7533333333333336,
+      "mean_assistant_tokens": 437.59777777777776,
+      "tool_calls": 2817,
+      "invalid_calls": 136,
+      "invalid_rate": 0.04827831025914093,
+      "endings": {
+        "turn_limit": 182,
+        "customer_end": 230,
+        "tool_loop": 29,
+        "context_limit": 8,
+        "output_limit": 1
+      }
+    },
+    "completion40_b151": {
+      "n": 450,
+      "success": 244,
+      "success_rate": 0.5422222222222223,
+      "success_wilson_95": [
+        0.4960268865912707,
+        0.5877027931491896
+      ],
+      "coverage": 0.7314814814814814,
+      "mean_assistant_tokens": 428.1044444444444,
+      "tool_calls": 2843,
+      "invalid_calls": 118,
+      "invalid_rate": 0.04150545198733732,
+      "endings": {
+        "turn_limit": 179,
+        "customer_end": 224,
+        "tool_loop": 35,
+        "context_limit": 11,
+        "output_limit": 1
+      }
+    }
+  },
+  "paired_vs_sft": {
+    "original_b95": {
+      "gained": 135,
+      "lost": 15,
+      "exact_mcnemar_p": 2.5548753585057904e-25,
+      "same_opening": 430
+    },
+    "strict_b100": {
+      "gained": 151,
+      "lost": 12,
+      "exact_mcnemar_p": 9.00230316026633e-32,
+      "same_opening": 424
+    },
+    "repair_b151": {
+      "gained": 160,
+      "lost": 19,
+      "exact_mcnemar_p": 5.753079718778164e-29,
+      "same_opening": 426
+    },
+    "completion40_b151": {
+      "gained": 148,
+      "lost": 19,
+      "exact_mcnemar_p": 5.917729069018047e-26,
+      "same_opening": 429
+    },
+    "official_qwen3_06b": {
+      "gained": 5,
+      "lost": 110,
+      "exact_mcnemar_p": 7.734682182892879e-27,
+      "same_opening": 430
+    }
+  },
+  "repair_vs_strict": {
+    "gained": 40,
+    "lost": 38,
+    "exact_mcnemar_p": 0.9099464518745243,
+    "same_opening": 426
+  }
+}

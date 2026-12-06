@@ -1,0 +1,5 @@
+{
+  "training_mode": "direct_all",
+  "validation_every_batches": 8,
+  "customer_max_tokens": 256
+}
