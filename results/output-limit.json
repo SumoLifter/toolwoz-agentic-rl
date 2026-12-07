@@ -1,0 +1,169 @@
+{
+  "test_count": 450,
+  "policy_context_tokens": 4096,
+  "customer_model": "Qwen/Qwen3-8B",
+  "decode": "non-thinking greedy",
+  "policy_batch_256": "4 or 2 for prompts longer than 2500; out-of-memory fallback splits batches",
+  "b247_policy_batch_128": "32 or 16 depending on prompt length",
+  "test_set_reused": true,
+  "models": {
+    "b247_256": {
+      "n": 450,
+      "success": 284,
+      "success_rate": 0.6311111111111111,
+      "success_wilson_95": [
+        0.5855962932259174,
+        0.674406396494459
+      ],
+      "coverage": 0.7903703703703711,
+      "mean_assistant_tokens": 447.32,
+      "tool_calls": 2891,
+      "invalid_calls": 96,
+      "invalid_rate": 0.033206502940159116,
+      "endings": {
+        "customer_end": 234,
+        "tool_loop": 28,
+        "turn_limit": 176,
+        "context_limit": 12
+      },
+      "median_assistant_tokens": 396.0,
+      "output_limit_success": 0,
+      "output_limit_failure": 0
+    },
+    "official8b_256": {
+      "n": 450,
+      "success": 262,
+      "success_rate": 0.5822222222222222,
+      "success_wilson_95": [
+        0.5361463035433514,
+        0.6269062306880713
+      ],
+      "coverage": 0.7316666666666667,
+      "mean_assistant_tokens": 575.0955555555555,
+      "tool_calls": 2640,
+      "invalid_calls": 472,
+      "invalid_rate": 0.1787878787878788,
+      "endings": {
+        "turn_limit": 83,
+        "customer_end": 275,
+        "context_limit": 16,
+        "tool_loop": 76
+      },
+      "median_assistant_tokens": 515.5,
+      "output_limit_success": 0,
+      "output_limit_failure": 0
+    },
+    "b247_128": {
+      "n": 450,
+      "success": 281,
+      "success_rate": 0.6244444444444445,
+      "success_wilson_95": [
+        0.5788253438856845,
+        0.6679568700861984
+      ],
+      "coverage": 0.7862962962962969,
+      "mean_assistant_tokens": 455.8311111111111,
+      "tool_calls": 2956,
+      "invalid_calls": 107,
+      "invalid_rate": 0.03619756427604871,
+      "endings": {
+        "customer_end": 226,
+        "turn_limit": 188,
+        "tool_loop": 29,
+        "context_limit": 6,
+        "output_limit": 1
+      },
+      "median_assistant_tokens": 397.5,
+      "output_limit_success": 0,
+      "output_limit_failure": 1
+    },
+    "official8b_128": {
+      "n": 450,
+      "success": 232,
+      "success_rate": 0.5155555555555555,
+      "success_wilson_95": [
+        0.46944510091837116,
+        0.5614026758281142
+      ],
+      "coverage": 0.6887037037037035,
+      "mean_assistant_tokens": 489.24444444444447,
+      "tool_calls": 2400,
+      "invalid_calls": 425,
+      "invalid_rate": 0.17708333333333334,
+      "endings": {
+        "turn_limit": 59,
+        "output_limit": 132,
+        "customer_end": 178,
+        "tool_loop": 73,
+        "context_limit": 8
+      },
+      "median_assistant_tokens": 412.5,
+      "output_limit_success": 68,
+      "output_limit_failure": 64
+    }
+  },
+  "paired": {
+    "b247_vs_8b_256": {
+      "gained": 95,
+      "lost": 73,
+      "exact_mcnemar_p": 0.10491191481478204,
+      "same_opening": 428
+    },
+    "b247_256_vs_128": {
+      "gained": 8,
+      "lost": 5,
+      "exact_mcnemar_p": 0.5810546875,
+      "same_opening": 435
+    },
+    "official8b_256_vs_128": {
+      "gained": 31,
+      "lost": 1,
+      "exact_mcnemar_p": 1.5366822481155396e-08,
+      "same_opening": 434
+    }
+  },
+  "timing_seconds": {
+    "repair_b247": {
+      "wall_seconds": 3422.3067860603333,
+      "includes_model_load": true,
+      "workers": 3
+    },
+    "official_qwen3_8b": {
+      "wall_seconds": 5122.856052160263,
+      "includes_model_load": true,
+      "workers": 3
+    }
+  },
+  "policy_memory_mib": [
+    {
+      "repair_b247": {
+        "allocated_mib": 2603,
+        "reserved_mib": 3888
+      },
+      "official_qwen3_8b": {
+        "allocated_mib": 18104,
+        "reserved_mib": 26058
+      }
+    },
+    {
+      "repair_b247": {
+        "allocated_mib": 2600,
+        "reserved_mib": 4196
+      },
+      "official_qwen3_8b": {
+        "allocated_mib": 18108,
+        "reserved_mib": 29138
+      }
+    },
+    {
+      "repair_b247": {
+        "allocated_mib": 2602,
+        "reserved_mib": 3880
+      },
+      "official_qwen3_8b": {
+        "allocated_mib": 18107,
+        "reserved_mib": 23008
+      }
+    }
+  ]
+}

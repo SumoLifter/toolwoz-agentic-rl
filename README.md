@@ -6,6 +6,8 @@ A **Qwen3-0.6B** travel customer-service agent trained with full-parameter SFT a
 
 On the same 450 official ToolWOZ test tasks, whole-task success was **2.22% → 25.56% → 54.22%** across the original model, SFT and the original development-selected GRPO checkpoint. Mean goal completion was **12.74% → 51.26% → 73.15%**. After continued training, a separately development-selected repair-reward checkpoint at batch 247 achieved **62.44%** success and **78.63%** mean goal completion.
 
+In a later matched retest with the per-action output cap raised from 128 to **256 tokens**, repair B247 solved **284/450 (63.11%)** and the official Qwen3-8B solved **262/450 (58.22%)**. The detailed comparison is [below](#output-limit-retest) and in [aggregate data](results/output-limit.json).
+
 ![Whole-task success and mean goal completion for the original model, SFT, dev-selected GRPO and later repair checkpoints on 450 ToolWOZ tasks](results/benchmark.png)
 
 ## What was trained
@@ -22,7 +24,7 @@ The rollout loop, GRPO objective and rewards are in [rollout.py](src/rollout.py)
 2. **Fewer training errors did not guarantee better development results.** Adding invalid-call penalties alone reduced training invalid calls from 736 to 666, while the same 64-task development set still recorded eight invalid calls and success fell from 43 to 40. The strict branch also penalized selected stalled searches and bookings. A further branch distinguished resending a rejected action from repairs verified by the tool response.
 3. **The final choice came from development.** The 60/40 completion-weight checkpoint solved 45/64 development tasks with 83.98% mean goal completion. It was selected before the official test. The repair and strict branches later differed by two test successes (256 vs. 254, paired p=0.910).
 
-## Official ToolWOZ test
+## Official ToolWOZ test · 128-token action cap
 
 | Checkpoint | Tasks solved | Success | Mean goal completion | Invalid calls / all calls |
 | --- | ---: | ---: | ---: | ---: |
@@ -35,11 +37,26 @@ The rollout loop, GRPO objective and rewards are in [rollout.py](src/rollout.py)
 | GRPO · Repair reward, batch 191 (later test) | 263/450 | 58.44% | 76.33% | 119/2,700 |
 | GRPO · Repair reward, batch 247 (later test) | **281/450** | **62.44%** | **78.63%** | **107/2,956** |
 
-Whole-task success means the upstream evaluator matched every tool goal. Goal completion averages the fraction of matched goals by task. All runs used the same Qwen3-8B customer, greedy decoding and the same budgets. The original model hit the 128-token single-action limit on 135 tasks. There was one run per checkpoint. Scores depend on the simulator and decoding budget, and tool-goal success covers only part of customer-facing answer quality.
+Whole-task success means the upstream evaluator matched every tool goal. Goal completion averages the fraction of matched goals by task. All runs in this table used the same Qwen3-8B customer, greedy decoding and the same budgets. The original model hit the 128-token single-action limit on 135 tasks. Each listed checkpoint was run once under this configuration. Scores depend on the simulator and decoding budget, and tool-goal success covers only part of customer-facing answer quality.
 
 The later repair B191 test used the same 450 task IDs, evaluator, decoding settings and task batches, but ran those batches sequentially on one GPU; the earlier tests used three GPUs concurrently. Compared with repair B151, it gained 39 tasks and lost 32 (net +7; exact McNemar p=0.477). Customer openings matched in 428/450 tasks, but later customer messages can change with the assistant's actions. This is an observed result, not evidence that the gain is statistically reliable or caused solely by continued training. B191 was tested later at the user's request; the original development-selected checkpoint remains completion40 B151, and test results are not used for checkpoint selection.
 
 The later repair B247 checkpoint was chosen from the continued run using the fixed 64-task development set: 49/64 tasks succeeded, with 87.63% mean goal completion. B263 tied on both metrics; B247 used fewer output tokens on development (402 vs. 425 per dialogue). B247 was then tested at the user's request on the same official 450 tasks, using three concurrent GPUs as in the B151 test. Compared with B151, it gained 59 tasks and lost 34 (net +25; unadjusted exact McNemar p=0.012); compared with B191 it gained 52 and lost 34 (net +18; p=0.066). B191's single-GPU execution and changing simulated customer messages limit the comparison. The original test set had already been used for earlier evaluations, so B247 is a later evaluation on a reused test set, not a fresh blind test. Do not use test scores to select further checkpoints or tune training.
+
+## Output-limit retest
+
+![Success and output-limit endings for B247 and official 8B at 128 and 256 tokens](results/output-limit.png)
+
+| Policy | Max tokens per action | Tasks solved | Mean goal completion | Mean assistant tokens per task | Invalid / all calls | Tasks ending at output limit |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Repair B247 | 128 | 281/450 (62.44%) | 78.63% | 455.8 | 107/2,956 | 1 |
+| **Repair B247** | **256** | **284/450 (63.11%)** | **79.04%** | **447.3** | **96/2,891** | **0** |
+| Official Qwen3-8B | 128 | 232/450 (51.56%) | 68.87% | 489.2 | 425/2,400 | 132 |
+| Official Qwen3-8B | 256 | 262/450 (58.22%) | 73.17% | 575.1 | 472/2,640 | 0 |
+
+At the 256-token cap, the two policies used the same 450 tasks, Qwen3-8B customer, prompt template, tool scorer, 4,096-token context, greedy decoding and policy generation batch limits (4, or 2 for long prompts). B247 gained 95 tasks and lost 73 relative to official 8B (unadjusted exact McNemar p=0.105; 428/450 initial customer messages matched). Official 8B improved by 31 gains and 1 loss versus its 128-token run; 64 of its 132 output-limit endings at 128 tokens had unmet goals. Assistant token counts sum all assistant output across the dialogue; an output-limit ending concerns one action, not the overall context.
+
+The 256-token runs took 57.0 minutes for B247 and 85.4 minutes for official 8B, including model loading, customer interaction and result writing across three V100 policy workers, excluding customer-service startup. The earlier 128-token B247 run used larger policy generation batches (32/16), so changes across its 128 and 256 runs also include a batching change. Each checkpoint/configuration was run once on a reused test set; customer follow-ups can change with assistant actions. These numbers describe this local simulator and scoring protocol.
 
 ## Run it
 
