@@ -73,6 +73,8 @@ CUDA_VISIBLE_DEVICES=0,2,3 python -m torch.distributed.run \
 
 The evaluator freezes the model files and benchmark inputs, then runs the sorted 450-task official slice. It writes traces and `summary.json` under `$TOOLWOZ_ROOT/blind`. Use a new `--output` directory when changing the model list. Run `python src/analyze_final_benchmark.py "$TOOLWOZ_ROOT/blind" --reference sft` to compare success by task ID. Adapter directories must resolve their base model via `base_model_name_or_path` in `adapter_config.json`. Policy and customer prompts use greedy decoding. The policy window is 4,096 tokens with a 128-token cap per action. The customer window is 6,144 with a 256-token cap. The evaluator batches up to 32 policy prompts, reducing the batch to 16 when any prompt in the proposed batch exceeds 2,500 tokens.
 
+The later repair B247 result came from the historical strict-repair branch, which forked at B135 and resumed with optimizer state through B247. Its 49/64 development score was measured before its own test run; B263 had the same success and goal-completion scores. Earlier checkpoints had already been evaluated on the same official test set, so this is a later evaluation on a reused test set. B247 and B151 used three concurrent GPU workers; B191 used the same task partitions sequentially on one GPU. Simulated customer follow-up messages can differ between runs. Historical branch weights and optimizer states are not included in this repository.
+
 ## 运行说明
 
 先按固定提交下载上游 ToolWOZ 文件，准备本地 Qwen3-0.6B 和 Qwen3-8B 权重。依次执行数据核验、去重与切分、SFT、模拟客户服务、三卡 GRPO 和固定评测。GRPO 使用独立的 64 题验证集选点，选完才运行 450 题测试。每个新奖励建议使用独立运行目录，从同一 SFT 检查点开始，便于核对题序和训练规模。公开入口可从头训练指定奖励版本，历史实验的分支权重需要另行准备。

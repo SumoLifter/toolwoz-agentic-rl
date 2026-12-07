@@ -150,6 +150,27 @@
         "tool_loop": 15,
         "output_limit": 2
       }
+    },
+    "repair_b247": {
+      "n": 450,
+      "success": 281,
+      "success_rate": 0.6244444444444445,
+      "success_wilson_95": [
+        0.5788253438856845,
+        0.6679568700861984
+      ],
+      "coverage": 0.7862962962962969,
+      "mean_assistant_tokens": 455.8311111111111,
+      "tool_calls": 2956,
+      "invalid_calls": 107,
+      "invalid_rate": 0.03619756427604871,
+      "endings": {
+        "customer_end": 226,
+        "turn_limit": 188,
+        "tool_loop": 29,
+        "context_limit": 6,
+        "output_limit": 1
+      }
     }
   },
   "paired_vs_sft": {
@@ -196,5 +217,27 @@
     "exact_mcnemar_p": 0.4766877934342755,
     "same_opening": 428,
     "caveat": "Same 450 IDs, reward scorer and virtual batch partitions; single GPU sequential, prior run used three concurrent GPUs."
+  },
+  "repair_b247_development": {
+    "n": 64,
+    "success": 49,
+    "coverage": 0.8763020833333334,
+    "mean_assistant_tokens": 401.9375,
+    "selection": "later user-requested evaluation after development results",
+    "test_set_reused": true
+  },
+  "repair_b247_vs_b151": {
+    "gained": 59,
+    "lost": 34,
+    "exact_mcnemar_p": 0.012400602797937595,
+    "same_opening": 426,
+    "caveat": "Both evaluations used three concurrent GPUs; later simulated customer messages vary with assistant actions."
+  },
+  "repair_b247_vs_b191": {
+    "gained": 52,
+    "lost": 34,
+    "exact_mcnemar_p": 0.06615259746138928,
+    "same_opening": 429,
+    "caveat": "B247 used three concurrent GPUs; B191 used one GPU sequentially with the same virtual task partitions."
   }
 }
