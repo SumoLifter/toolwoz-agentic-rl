@@ -58,6 +58,10 @@ At the 256-token cap, the two policies used the same 450 tasks, Qwen3-8B custome
 
 The 256-token runs took 57.0 minutes for B247 and 85.4 minutes for official 8B, including model loading, customer interaction and result writing across three V100 policy workers, excluding customer-service startup. The earlier 128-token B247 run used larger policy generation batches (32/16), so changes across its 128 and 256 runs also include a batching change. Each checkpoint/configuration was run once on a reused test set; customer follow-ups can change with assistant actions. These numbers describe this local simulator and scoring protocol.
 
+## Different customer simulator
+
+The same repair B247 policy solved **279/450 tasks (62.00%)** with a LongCat-2.5 API customer and **284/450 (63.11%)** with the local Qwen3-8B customer. LongCat gained 88 tasks and lost 93 relative to Qwen (exact McNemar p=0.766). Mean assistant output was 507.1 and 447.3 tokens per task, respectively. Customer messages, customer output budgets and worker counts differed, and the test set had been used before. See the [paired analysis in Chinese](docs/cross-customer-analysis.zh-CN.md) and [per-task outcomes](results/cross-customer.json).
+
 ## Run it
 
 The [reproduction guide](docs/reproduce.md) covers the pinned upstream download, leakage checks, training, customer serving and evaluation. The release contains training and evaluation code and aggregate results. Retrieve the dataset and model weights from their upstream sources.

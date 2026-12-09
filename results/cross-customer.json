@@ -1,0 +1,8615 @@
+{
+  "description": "Repair B247, same 450 ToolWOZ test IDs; different simulated customers, sampled once per condition",
+  "policy": "Qwen3-0.6B repair B247",
+  "policy_max_tokens_per_action": 256,
+  "policy_context_tokens": 4096,
+  "qwen_customer": {
+    "model": "Qwen3-8B",
+    "max_tokens": 256,
+    "workers": 3,
+    "success": 284,
+    "coverage_mean": 0.7903703703703704,
+    "assistant_tokens_mean": 447.32
+  },
+  "longcat_customer": {
+    "model": "longcat-2.5",
+    "provider": "api.kourichat.com",
+    "max_tokens_including_reasoning": 1024,
+    "workers": 2,
+    "success": 279,
+    "coverage_mean": 0.7716666666666666,
+    "assistant_tokens_mean": 507.05555555555554,
+    "customer_limit_count": 22,
+    "customer_limit_unsolved": 17
+  },
+  "comparison": {
+    "gained": 88,
+    "lost": 93,
+    "exact_mcnemar_p": 0.7663200944429479
+  },
+  "cases": [
+    {
+      "id": "MUL0003.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "customer_end",
+        "action_tokens": 472,
+        "missed": [
+          "search_restaurant",
+          "book_restaurant"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "customer_limit",
+        "action_tokens": 337,
+        "missed": [
+          "search_restaurant",
+          "book_restaurant"
+        ]
+      }
+    },
+    {
+      "id": "MUL0004.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "tool_loop",
+        "action_tokens": 497,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "turn_limit",
+        "action_tokens": 550,
+        "missed": [
+          "search_hotel"
+        ]
+      }
+    },
+    {
+      "id": "MUL0014.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.75,
+        "end": "customer_end",
+        "action_tokens": 238,
+        "missed": [
+          "search_restaurant"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.25,
+        "end": "turn_limit",
+        "action_tokens": 531,
+        "missed": [
+          "book_hotel",
+          "search_restaurant",
+          "book_restaurant"
+        ]
+      }
+    },
+    {
+      "id": "MUL0021.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 465,
+        "missed": [
+          "search_restaurant"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_limit",
+        "action_tokens": 246,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0035.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 114,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 200,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0072.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 525,
+        "missed": [
+          "search_restaurant",
+          "book_restaurant"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 529,
+        "missed": [
+          "search_restaurant",
+          "book_restaurant"
+        ]
+      }
+    },
+    {
+      "id": "MUL0073.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 198,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.75,
+        "end": "customer_end",
+        "action_tokens": 333,
+        "missed": [
+          "search_hotel"
+        ]
+      }
+    },
+    {
+      "id": "MUL0080.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 237,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "tool_loop",
+        "action_tokens": 318,
+        "missed": [
+          "book_hotel",
+          "search_restaurant"
+        ]
+      }
+    },
+    {
+      "id": "MUL0089.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 871,
+        "missed": [
+          "search_restaurant",
+          "book_restaurant"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.0,
+        "end": "turn_limit",
+        "action_tokens": 660,
+        "missed": [
+          "search_hotel",
+          "book_hotel",
+          "search_restaurant",
+          "book_restaurant"
+        ]
+      }
+    },
+    {
+      "id": "MUL0113.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 343,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 321,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0116.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 200,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 367,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0144.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "tool_loop",
+        "action_tokens": 547,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "turn_limit",
+        "action_tokens": 546,
+        "missed": [
+          "book_restaurant"
+        ]
+      }
+    },
+    {
+      "id": "MUL0148.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 641,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "customer_end",
+        "action_tokens": 316,
+        "missed": [
+          "search_hotel"
+        ]
+      }
+    },
+    {
+      "id": "MUL0198.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.75,
+        "end": "customer_end",
+        "action_tokens": 282,
+        "missed": [
+          "search_hotel"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 543,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0199.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.0,
+        "end": "tool_loop",
+        "action_tokens": 256,
+        "missed": [
+          "search_hotel",
+          "book_hotel",
+          "search_restaurant",
+          "book_restaurant"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.75,
+        "end": "turn_limit",
+        "action_tokens": 729,
+        "missed": [
+          "book_restaurant"
+        ]
+      }
+    },
+    {
+      "id": "MUL0208.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 242,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 564,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0212.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 254,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 612,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0222.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 154,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 654,
+        "missed": [
+          "search_train"
+        ]
+      }
+    },
+    {
+      "id": "MUL0225.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 576,
+        "missed": [
+          "search_train",
+          "book_train"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 567,
+        "missed": [
+          "search_train",
+          "book_train"
+        ]
+      }
+    },
+    {
+      "id": "MUL0228.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 212,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 665,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0230.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 723,
+        "missed": [
+          "search_restaurant"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "customer_limit",
+        "action_tokens": 83,
+        "missed": [
+          "search_restaurant"
+        ]
+      }
+    },
+    {
+      "id": "MUL0233.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 359,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 418,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0237.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 232,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 641,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0239.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 242,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 431,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0260.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 547,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 386,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0264.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 360,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 547,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0286.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 378,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 695,
+        "missed": [
+          "search_train",
+          "book_train"
+        ]
+      }
+    },
+    {
+      "id": "MUL0297.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 262,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 587,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0306.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 415,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 332,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0309.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 353,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 659,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0316.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 267,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 412,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0323.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 256,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 386,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0332.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 430,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "tool_loop",
+        "action_tokens": 824,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0340.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 237,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 423,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0341.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 686,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 599,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0346.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 237,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "context_limit",
+        "action_tokens": 1028,
+        "missed": [
+          "search_restaurant",
+          "book_restaurant"
+        ]
+      }
+    },
+    {
+      "id": "MUL0352.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 263,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 418,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0353.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 399,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 721,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0354.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 329,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 337,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0364.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 786,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 647,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0369.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 703,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 496,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0370.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.75,
+        "end": "tool_loop",
+        "action_tokens": 458,
+        "missed": [
+          "book_restaurant"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 481,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0371.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 311,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 553,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0373.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 272,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.25,
+        "end": "context_limit",
+        "action_tokens": 695,
+        "missed": [
+          "search_train",
+          "book_train",
+          "book_restaurant"
+        ]
+      }
+    },
+    {
+      "id": "MUL0374.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 218,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 396,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0379.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 835,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 696,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0383.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 328,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 567,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0388.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 353,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 452,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0389.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.25,
+        "end": "turn_limit",
+        "action_tokens": 683,
+        "missed": [
+          "book_train",
+          "search_restaurant",
+          "book_restaurant"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.25,
+        "end": "turn_limit",
+        "action_tokens": 431,
+        "missed": [
+          "book_train",
+          "search_restaurant",
+          "book_restaurant"
+        ]
+      }
+    },
+    {
+      "id": "MUL0391.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "context_limit",
+        "action_tokens": 680,
+        "missed": [
+          "search_train",
+          "book_restaurant"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 612,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0397.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 194,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.25,
+        "end": "turn_limit",
+        "action_tokens": 551,
+        "missed": [
+          "book_train",
+          "search_restaurant",
+          "book_restaurant"
+        ]
+      }
+    },
+    {
+      "id": "MUL0409.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 228,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 627,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0432.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 161,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 656,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0450.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "turn_limit",
+        "action_tokens": 713,
+        "missed": [
+          "book_train"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 437,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0454.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 301,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "turn_limit",
+        "action_tokens": 462,
+        "missed": [
+          "search_attraction"
+        ]
+      }
+    },
+    {
+      "id": "MUL0457.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 623,
+        "missed": [
+          "search_attraction"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 760,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0466.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 612,
+        "missed": [
+          "search_train",
+          "book_train"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 327,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0469.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 491,
+        "missed": [
+          "search_attraction"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 336,
+        "missed": [
+          "search_train"
+        ]
+      }
+    },
+    {
+      "id": "MUL0473.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 173,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.0,
+        "end": "turn_limit",
+        "action_tokens": 650,
+        "missed": [
+          "search_attraction",
+          "search_train",
+          "book_train"
+        ]
+      }
+    },
+    {
+      "id": "MUL0474.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "customer_end",
+        "action_tokens": 425,
+        "missed": [
+          "search_attraction"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_limit",
+        "action_tokens": 420,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0484.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 142,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 459,
+        "missed": [
+          "search_attraction"
+        ]
+      }
+    },
+    {
+      "id": "MUL0492.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 599,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 630,
+        "missed": [
+          "search_train"
+        ]
+      }
+    },
+    {
+      "id": "MUL0496.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 344,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 408,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0498.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 937,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 652,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0510.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 227,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "customer_end",
+        "action_tokens": 617,
+        "missed": [
+          "search_train"
+        ]
+      }
+    },
+    {
+      "id": "MUL0515.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 701,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 643,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0524.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "customer_end",
+        "action_tokens": 422,
+        "missed": [
+          "search_attraction"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "customer_limit",
+        "action_tokens": 205,
+        "missed": [
+          "search_train",
+          "book_train"
+        ]
+      }
+    },
+    {
+      "id": "MUL0527.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "customer_end",
+        "action_tokens": 258,
+        "missed": [
+          "search_attraction"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "turn_limit",
+        "action_tokens": 653,
+        "missed": [
+          "search_attraction"
+        ]
+      }
+    },
+    {
+      "id": "MUL0528.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 608,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 772,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0533.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 191,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 645,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0536.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.0,
+        "end": "turn_limit",
+        "action_tokens": 508,
+        "missed": [
+          "search_attraction",
+          "search_train"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 788,
+        "missed": [
+          "search_attraction"
+        ]
+      }
+    },
+    {
+      "id": "MUL0537.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 652,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 803,
+        "missed": [
+          "search_train"
+        ]
+      }
+    },
+    {
+      "id": "MUL0540.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 274,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "turn_limit",
+        "action_tokens": 443,
+        "missed": [
+          "search_attraction"
+        ]
+      }
+    },
+    {
+      "id": "MUL0555.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 589,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 647,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0570.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 540,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 399,
+        "missed": [
+          "search_train"
+        ]
+      }
+    },
+    {
+      "id": "MUL0575.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "customer_end",
+        "action_tokens": 339,
+        "missed": [
+          "search_attraction"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "turn_limit",
+        "action_tokens": 554,
+        "missed": [
+          "search_attraction"
+        ]
+      }
+    },
+    {
+      "id": "MUL0594.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "tool_loop",
+        "action_tokens": 227,
+        "missed": [
+          "search_attraction"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 506,
+        "missed": [
+          "search_attraction"
+        ]
+      }
+    },
+    {
+      "id": "MUL0613.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 607,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 686,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0621.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 441,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 528,
+        "missed": [
+          "search_train"
+        ]
+      }
+    },
+    {
+      "id": "MUL0624.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 189,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 408,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0628.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 941,
+        "missed": [
+          "search_hotel"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 430,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0638.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "turn_limit",
+        "action_tokens": 732,
+        "missed": [
+          "search_hotel"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 690,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0641.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 987,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 552,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0654.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 722,
+        "missed": [
+          "search_hotel",
+          "book_hotel"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 483,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0669.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "turn_limit",
+        "action_tokens": 719,
+        "missed": [
+          "book_train"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 486,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0671.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 433,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 703,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0677.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "customer_end",
+        "action_tokens": 455,
+        "missed": [
+          "search_hotel",
+          "book_hotel"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "turn_limit",
+        "action_tokens": 623,
+        "missed": [
+          "book_hotel"
+        ]
+      }
+    },
+    {
+      "id": "MUL0682.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 639,
+        "missed": [
+          "search_train",
+          "book_train"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 519,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0690.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 869,
+        "missed": [
+          "search_hotel"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 710,
+        "missed": [
+          "search_hotel"
+        ]
+      }
+    },
+    {
+      "id": "MUL0694.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "turn_limit",
+        "action_tokens": 811,
+        "missed": [
+          "book_hotel"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "turn_limit",
+        "action_tokens": 357,
+        "missed": [
+          "book_hotel"
+        ]
+      }
+    },
+    {
+      "id": "MUL0738.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 374,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 541,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0739.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 286,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.0,
+        "end": "turn_limit",
+        "action_tokens": 484,
+        "missed": [
+          "search_hotel",
+          "search_train",
+          "book_train"
+        ]
+      }
+    },
+    {
+      "id": "MUL0744.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.25,
+        "end": "turn_limit",
+        "action_tokens": 510,
+        "missed": [
+          "search_hotel",
+          "book_hotel",
+          "book_train"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.25,
+        "end": "turn_limit",
+        "action_tokens": 678,
+        "missed": [
+          "search_hotel",
+          "book_hotel",
+          "book_train"
+        ]
+      }
+    },
+    {
+      "id": "MUL0760.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "context_limit",
+        "action_tokens": 657,
+        "missed": [
+          "search_hotel"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.0,
+        "end": "turn_limit",
+        "action_tokens": 506,
+        "missed": [
+          "search_hotel",
+          "search_train",
+          "book_train"
+        ]
+      }
+    },
+    {
+      "id": "MUL0761.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.25,
+        "end": "context_limit",
+        "action_tokens": 791,
+        "missed": [
+          "book_hotel",
+          "search_train",
+          "book_train"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "tool_loop",
+        "action_tokens": 610,
+        "missed": [
+          "search_hotel",
+          "book_hotel"
+        ]
+      }
+    },
+    {
+      "id": "MUL0772.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 278,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 284,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0785.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 642,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 585,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0787.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 713,
+        "missed": [
+          "search_train"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 699,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0789.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 610,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "customer_limit",
+        "action_tokens": 285,
+        "missed": [
+          "search_hotel"
+        ]
+      }
+    },
+    {
+      "id": "MUL0798.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "context_limit",
+        "action_tokens": 972,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 713,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0810.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 427,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 291,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0814.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 559,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 520,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0828.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 584,
+        "missed": [
+          "search_attraction"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 168,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0831.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.0,
+        "end": "turn_limit",
+        "action_tokens": 528,
+        "missed": [
+          "search_attraction",
+          "search_restaurant",
+          "book_restaurant"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 740,
+        "missed": [
+          "search_attraction",
+          "book_restaurant"
+        ]
+      }
+    },
+    {
+      "id": "MUL0838.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 270,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "turn_limit",
+        "action_tokens": 785,
+        "missed": [
+          "book_restaurant"
+        ]
+      }
+    },
+    {
+      "id": "MUL0841.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 260,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 539,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0842.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "customer_end",
+        "action_tokens": 609,
+        "missed": [
+          "search_attraction"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.0,
+        "end": "tool_loop",
+        "action_tokens": 168,
+        "missed": [
+          "search_attraction",
+          "search_restaurant",
+          "book_restaurant"
+        ]
+      }
+    },
+    {
+      "id": "MUL0843.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 501,
+        "missed": [
+          "search_attraction",
+          "search_restaurant"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "context_limit",
+        "action_tokens": 813,
+        "missed": [
+          "search_restaurant",
+          "book_restaurant"
+        ]
+      }
+    },
+    {
+      "id": "MUL0844.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 157,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 680,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0849.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 224,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 321,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0881.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 636,
+        "missed": [
+          "search_restaurant",
+          "book_restaurant"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 482,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0890.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 185,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 481,
+        "missed": [
+          "search_attraction"
+        ]
+      }
+    },
+    {
+      "id": "MUL0896.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 293,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 272,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0901.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "tool_loop",
+        "action_tokens": 332,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "turn_limit",
+        "action_tokens": 522,
+        "missed": [
+          "search_attraction"
+        ]
+      }
+    },
+    {
+      "id": "MUL0939.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 338,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 365,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL0992.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 553,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 254,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1008.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 720,
+        "missed": [
+          "search_attraction"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 524,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1024.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 643,
+        "missed": [
+          "book_hotel",
+          "search_attraction"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 313,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1028.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 163,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 343,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1045.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 615,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "context_limit",
+        "action_tokens": 456,
+        "missed": [
+          "search_hotel",
+          "book_hotel"
+        ]
+      }
+    },
+    {
+      "id": "MUL1050.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "turn_limit",
+        "action_tokens": 552,
+        "missed": [
+          "search_hotel"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 489,
+        "missed": [
+          "search_hotel",
+          "book_hotel"
+        ]
+      }
+    },
+    {
+      "id": "MUL1059.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 152,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 518,
+        "missed": [
+          "search_hotel"
+        ]
+      }
+    },
+    {
+      "id": "MUL1060.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 747,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 636,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1064.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 269,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "customer_end",
+        "action_tokens": 406,
+        "missed": [
+          "search_attraction"
+        ]
+      }
+    },
+    {
+      "id": "MUL1071.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 230,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "turn_limit",
+        "action_tokens": 400,
+        "missed": [
+          "book_hotel"
+        ]
+      }
+    },
+    {
+      "id": "MUL1076.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "customer_end",
+        "action_tokens": 247,
+        "missed": [
+          "search_attraction"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "customer_end",
+        "action_tokens": 218,
+        "missed": [
+          "search_attraction"
+        ]
+      }
+    },
+    {
+      "id": "MUL1088.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 812,
+        "missed": [
+          "search_hotel",
+          "book_hotel"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 432,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1110.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 590,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 741,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1117.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.0,
+        "end": "turn_limit",
+        "action_tokens": 425,
+        "missed": [
+          "search_hotel",
+          "book_hotel",
+          "search_attraction"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 313,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1137.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 536,
+        "missed": [
+          "search_attraction"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 448,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1192.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 161,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 297,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1211.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "customer_end",
+        "action_tokens": 581,
+        "missed": [
+          "search_hotel"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 488,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1254.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "tool_loop",
+        "action_tokens": 223,
+        "missed": [
+          "search_restaurant",
+          "book_restaurant"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.0,
+        "end": "turn_limit",
+        "action_tokens": 581,
+        "missed": [
+          "search_hotel",
+          "search_restaurant",
+          "book_restaurant"
+        ]
+      }
+    },
+    {
+      "id": "MUL1273.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 161,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 656,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1274.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 308,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.0,
+        "end": "turn_limit",
+        "action_tokens": 592,
+        "missed": [
+          "search_hotel",
+          "book_hotel",
+          "search_restaurant",
+          "book_restaurant"
+        ]
+      }
+    },
+    {
+      "id": "MUL1276.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 180,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 257,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1278.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.0,
+        "end": "turn_limit",
+        "action_tokens": 552,
+        "missed": [
+          "search_hotel",
+          "search_restaurant",
+          "book_restaurant"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 682,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1365.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 291,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 383,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1376.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.0,
+        "end": "turn_limit",
+        "action_tokens": 863,
+        "missed": [
+          "search_hotel",
+          "search_restaurant",
+          "book_restaurant"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 669,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1410.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 216,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "customer_limit",
+        "action_tokens": 105,
+        "missed": [
+          "search_restaurant"
+        ]
+      }
+    },
+    {
+      "id": "MUL1417.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 364,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 574,
+        "missed": [
+          "search_restaurant",
+          "book_restaurant"
+        ]
+      }
+    },
+    {
+      "id": "MUL1418.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "customer_end",
+        "action_tokens": 326,
+        "missed": [
+          "search_restaurant"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 473,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1422.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 240,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 336,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1455.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 787,
+        "missed": [
+          "book_train",
+          "search_restaurant"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 455,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1466.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 190,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 523,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1475.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 205,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 763,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1478.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 389,
+        "missed": [
+          "search_train",
+          "book_restaurant"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 775,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1489.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 475,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "tool_loop",
+        "action_tokens": 879,
+        "missed": [
+          "search_train",
+          "book_train"
+        ]
+      }
+    },
+    {
+      "id": "MUL1491.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 691,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 611,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1493.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 720,
+        "missed": [
+          "search_restaurant"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 735,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1505.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 292,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 662,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1508.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.75,
+        "end": "customer_end",
+        "action_tokens": 252,
+        "missed": [
+          "book_restaurant"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 614,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1514.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 678,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 667,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1515.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 320,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 556,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1527.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 267,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 570,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1546.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 653,
+        "missed": [
+          "search_train",
+          "book_train"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 685,
+        "missed": [
+          "search_train",
+          "book_train"
+        ]
+      }
+    },
+    {
+      "id": "MUL1552.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 505,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "turn_limit",
+        "action_tokens": 591,
+        "missed": [
+          "book_train"
+        ]
+      }
+    },
+    {
+      "id": "MUL1554.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 253,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "customer_limit",
+        "action_tokens": 533,
+        "missed": [
+          "search_train",
+          "book_train"
+        ]
+      }
+    },
+    {
+      "id": "MUL1555.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 276,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 293,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1560.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 290,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.0,
+        "end": "turn_limit",
+        "action_tokens": 525,
+        "missed": [
+          "search_train",
+          "search_restaurant",
+          "book_restaurant"
+        ]
+      }
+    },
+    {
+      "id": "MUL1569.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "turn_limit",
+        "action_tokens": 464,
+        "missed": [
+          "book_train"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.0,
+        "end": "turn_limit",
+        "action_tokens": 532,
+        "missed": [
+          "search_train",
+          "book_train",
+          "search_restaurant"
+        ]
+      }
+    },
+    {
+      "id": "MUL1575.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.75,
+        "end": "customer_end",
+        "action_tokens": 209,
+        "missed": [
+          "search_restaurant"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 505,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1588.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 197,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 240,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1596.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 315,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 689,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1598.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.75,
+        "end": "turn_limit",
+        "action_tokens": 645,
+        "missed": [
+          "book_train"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 368,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1606.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 682,
+        "missed": [
+          "search_train",
+          "book_train"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 659,
+        "missed": [
+          "search_train",
+          "book_train"
+        ]
+      }
+    },
+    {
+      "id": "MUL1607.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 532,
+        "missed": [
+          "search_restaurant"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 466,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1612.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.75,
+        "end": "customer_end",
+        "action_tokens": 308,
+        "missed": [
+          "search_restaurant"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 731,
+        "missed": [
+          "search_train",
+          "book_train"
+        ]
+      }
+    },
+    {
+      "id": "MUL1620.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 359,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 418,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1624.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 200,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 410,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1627.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 364,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 371,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1633.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 366,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 355,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1638.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 382,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.0,
+        "end": "customer_limit",
+        "action_tokens": 244,
+        "missed": [
+          "search_train",
+          "book_train",
+          "search_restaurant",
+          "book_restaurant"
+        ]
+      }
+    },
+    {
+      "id": "MUL1642.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.75,
+        "end": "tool_loop",
+        "action_tokens": 454,
+        "missed": [
+          "book_restaurant"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 430,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1649.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 743,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 708,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1650.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "turn_limit",
+        "action_tokens": 568,
+        "missed": [
+          "book_train"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 406,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1657.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 192,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.25,
+        "end": "turn_limit",
+        "action_tokens": 602,
+        "missed": [
+          "book_train",
+          "search_restaurant",
+          "book_restaurant"
+        ]
+      }
+    },
+    {
+      "id": "MUL1661.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 250,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 512,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1664.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 338,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 327,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1675.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 226,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "turn_limit",
+        "action_tokens": 520,
+        "missed": [
+          "book_train"
+        ]
+      }
+    },
+    {
+      "id": "MUL1678.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.75,
+        "end": "tool_loop",
+        "action_tokens": 571,
+        "missed": [
+          "book_restaurant"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.0,
+        "end": "turn_limit",
+        "action_tokens": 487,
+        "missed": [
+          "search_train",
+          "book_train",
+          "search_restaurant",
+          "book_restaurant"
+        ]
+      }
+    },
+    {
+      "id": "MUL1690.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 264,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 697,
+        "missed": [
+          "search_restaurant",
+          "book_restaurant"
+        ]
+      }
+    },
+    {
+      "id": "MUL1692.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 617,
+        "missed": [
+          "search_restaurant",
+          "book_restaurant"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 334,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1695.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "tool_loop",
+        "action_tokens": 285,
+        "missed": [
+          "search_train",
+          "book_restaurant"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 700,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1697.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 408,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 515,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1712.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 826,
+        "missed": [
+          "search_attraction"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 608,
+        "missed": [
+          "search_train"
+        ]
+      }
+    },
+    {
+      "id": "MUL1718.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 307,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 704,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1739.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "context_limit",
+        "action_tokens": 663,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 431,
+        "missed": [
+          "search_attraction",
+          "book_train"
+        ]
+      }
+    },
+    {
+      "id": "MUL1746.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 370,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 369,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1753.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 553,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 553,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1756.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 182,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 561,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1759.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 861,
+        "missed": [
+          "search_train",
+          "book_train"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 362,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1763.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.0,
+        "end": "turn_limit",
+        "action_tokens": 427,
+        "missed": [
+          "search_attraction",
+          "search_train"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 473,
+        "missed": [
+          "search_attraction"
+        ]
+      }
+    },
+    {
+      "id": "MUL1766.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 188,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 544,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1787.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "turn_limit",
+        "action_tokens": 488,
+        "missed": [
+          "book_train"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 679,
+        "missed": [
+          "search_attraction",
+          "book_train"
+        ]
+      }
+    },
+    {
+      "id": "MUL1799.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 637,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 351,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1800.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 289,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 577,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1803.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 527,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 447,
+        "missed": [
+          "search_train"
+        ]
+      }
+    },
+    {
+      "id": "MUL1806.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "customer_end",
+        "action_tokens": 312,
+        "missed": [
+          "search_attraction"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 623,
+        "missed": [
+          "search_attraction"
+        ]
+      }
+    },
+    {
+      "id": "MUL1811.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 278,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "turn_limit",
+        "action_tokens": 611,
+        "missed": [
+          "search_train"
+        ]
+      }
+    },
+    {
+      "id": "MUL1818.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 338,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 900,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1828.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 453,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 549,
+        "missed": [
+          "search_train",
+          "book_train"
+        ]
+      }
+    },
+    {
+      "id": "MUL1833.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 681,
+        "missed": [
+          "search_train",
+          "book_train"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "turn_limit",
+        "action_tokens": 517,
+        "missed": [
+          "book_train"
+        ]
+      }
+    },
+    {
+      "id": "MUL1836.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 740,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.0,
+        "end": "turn_limit",
+        "action_tokens": 537,
+        "missed": [
+          "search_attraction",
+          "search_train"
+        ]
+      }
+    },
+    {
+      "id": "MUL1838.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 780,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 196,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1844.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 819,
+        "missed": [
+          "search_train"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "tool_loop",
+        "action_tokens": 733,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1848.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 603,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 504,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1855.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 218,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 367,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1860.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 176,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 579,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1870.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "customer_end",
+        "action_tokens": 177,
+        "missed": [
+          "search_attraction"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.0,
+        "end": "turn_limit",
+        "action_tokens": 389,
+        "missed": [
+          "search_attraction",
+          "search_train"
+        ]
+      }
+    },
+    {
+      "id": "MUL1883.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 502,
+        "missed": [
+          "search_attraction"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 494,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1898.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 412,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 498,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1899.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 572,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 703,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1901.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.0,
+        "end": "turn_limit",
+        "action_tokens": 525,
+        "missed": [
+          "search_attraction",
+          "search_train"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 572,
+        "missed": [
+          "search_attraction"
+        ]
+      }
+    },
+    {
+      "id": "MUL1926.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 620,
+        "missed": [
+          "search_attraction",
+          "book_train"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 372,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1935.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 187,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 551,
+        "missed": [
+          "search_train"
+        ]
+      }
+    },
+    {
+      "id": "MUL1958.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 242,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 425,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1981.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 152,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 421,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL1983.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 842,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 572,
+        "missed": [
+          "search_attraction"
+        ]
+      }
+    },
+    {
+      "id": "MUL1986.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 206,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "customer_end",
+        "action_tokens": 338,
+        "missed": [
+          "search_train"
+        ]
+      }
+    },
+    {
+      "id": "MUL2001.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.0,
+        "end": "turn_limit",
+        "action_tokens": 469,
+        "missed": [
+          "search_hotel",
+          "search_train",
+          "book_train"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 338,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL2009.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 673,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.0,
+        "end": "turn_limit",
+        "action_tokens": 626,
+        "missed": [
+          "search_hotel",
+          "search_train",
+          "book_train"
+        ]
+      }
+    },
+    {
+      "id": "MUL2012.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 707,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 579,
+        "missed": [
+          "search_hotel"
+        ]
+      }
+    },
+    {
+      "id": "MUL2042.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 736,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 491,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL2051.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 583,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 561,
+        "missed": [
+          "search_train"
+        ]
+      }
+    },
+    {
+      "id": "MUL2053.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 702,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 564,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL2060.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "tool_loop",
+        "action_tokens": 289,
+        "missed": [
+          "search_hotel",
+          "book_hotel"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.0,
+        "end": "turn_limit",
+        "action_tokens": 634,
+        "missed": [
+          "search_hotel",
+          "book_hotel",
+          "search_train"
+        ]
+      }
+    },
+    {
+      "id": "MUL2063.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 304,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.0,
+        "end": "turn_limit",
+        "action_tokens": 563,
+        "missed": [
+          "search_hotel",
+          "book_hotel",
+          "search_train"
+        ]
+      }
+    },
+    {
+      "id": "MUL2072.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 512,
+        "missed": [
+          "search_hotel"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 571,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL2074.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 551,
+        "missed": [
+          "search_hotel",
+          "book_train"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.0,
+        "end": "turn_limit",
+        "action_tokens": 657,
+        "missed": [
+          "search_hotel",
+          "book_hotel",
+          "search_train",
+          "book_train"
+        ]
+      }
+    },
+    {
+      "id": "MUL2077.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 667,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 735,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL2086.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "tool_loop",
+        "action_tokens": 506,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "tool_loop",
+        "action_tokens": 576,
+        "missed": [
+          "search_hotel"
+        ]
+      }
+    },
+    {
+      "id": "MUL2089.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 779,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 623,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL2099.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 403,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 442,
+        "missed": [
+          "search_hotel",
+          "book_train"
+        ]
+      }
+    },
+    {
+      "id": "MUL2106.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "turn_limit",
+        "action_tokens": 732,
+        "missed": [
+          "book_hotel"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 614,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL2116.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 328,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.25,
+        "end": "turn_limit",
+        "action_tokens": 420,
+        "missed": [
+          "book_hotel",
+          "search_train",
+          "book_train"
+        ]
+      }
+    },
+    {
+      "id": "MUL2119.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 268,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 816,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL2120.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 271,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 320,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL2122.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 223,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 675,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL2130.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 200,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 504,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL2137.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.25,
+        "end": "turn_limit",
+        "action_tokens": 669,
+        "missed": [
+          "book_hotel",
+          "search_train",
+          "book_train"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.0,
+        "end": "turn_limit",
+        "action_tokens": 499,
+        "missed": [
+          "search_hotel",
+          "book_hotel",
+          "search_train",
+          "book_train"
+        ]
+      }
+    },
+    {
+      "id": "MUL2138.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.75,
+        "end": "turn_limit",
+        "action_tokens": 656,
+        "missed": [
+          "book_train"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 426,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL2139.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 216,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 362,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL2146.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 235,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 258,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL2148.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 338,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 552,
+        "missed": [
+          "search_train",
+          "book_train"
+        ]
+      }
+    },
+    {
+      "id": "MUL2151.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "turn_limit",
+        "action_tokens": 600,
+        "missed": [
+          "book_train"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 537,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL2155.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "tool_loop",
+        "action_tokens": 250,
+        "missed": [
+          "search_hotel",
+          "book_hotel"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 600,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL2162.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 228,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 631,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL2177.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 233,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 520,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL2193.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 371,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.0,
+        "end": "customer_limit",
+        "action_tokens": 515,
+        "missed": [
+          "search_hotel",
+          "book_hotel",
+          "search_train"
+        ]
+      }
+    },
+    {
+      "id": "MUL2195.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.0,
+        "end": "turn_limit",
+        "action_tokens": 715,
+        "missed": [
+          "search_hotel",
+          "book_hotel",
+          "search_train",
+          "book_train"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.0,
+        "end": "customer_limit",
+        "action_tokens": 310,
+        "missed": [
+          "search_hotel",
+          "book_hotel",
+          "search_train",
+          "book_train"
+        ]
+      }
+    },
+    {
+      "id": "MUL2197.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 285,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 798,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL2204.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.0,
+        "end": "tool_loop",
+        "action_tokens": 289,
+        "missed": [
+          "search_hotel",
+          "book_hotel",
+          "search_train"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 627,
+        "missed": [
+          "book_hotel",
+          "search_train"
+        ]
+      }
+    },
+    {
+      "id": "MUL2206.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 261,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 410,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL2218.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 280,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 571,
+        "missed": [
+          "search_hotel",
+          "book_hotel"
+        ]
+      }
+    },
+    {
+      "id": "MUL2225.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 220,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 320,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL2228.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 362,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 596,
+        "missed": [
+          "search_hotel",
+          "book_hotel"
+        ]
+      }
+    },
+    {
+      "id": "MUL2254.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 528,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.0,
+        "end": "customer_end",
+        "action_tokens": 455,
+        "missed": [
+          "search_hotel",
+          "book_hotel",
+          "search_train"
+        ]
+      }
+    },
+    {
+      "id": "MUL2269.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 242,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.0,
+        "end": "turn_limit",
+        "action_tokens": 508,
+        "missed": [
+          "search_hotel",
+          "search_train"
+        ]
+      }
+    },
+    {
+      "id": "MUL2270.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 696,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 653,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL2275.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.75,
+        "end": "customer_end",
+        "action_tokens": 236,
+        "missed": [
+          "search_hotel"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.75,
+        "end": "customer_limit",
+        "action_tokens": 267,
+        "missed": [
+          "book_hotel"
+        ]
+      }
+    },
+    {
+      "id": "MUL2281.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 375,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 560,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL2284.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "turn_limit",
+        "action_tokens": 628,
+        "missed": [
+          "book_train"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 338,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL2290.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 682,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 199,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL2294.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "context_limit",
+        "action_tokens": 817,
+        "missed": [
+          "search_train",
+          "book_train"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 633,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL2301.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 169,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 162,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL2316.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 300,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 354,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL2317.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 276,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.0,
+        "end": "tool_loop",
+        "action_tokens": 168,
+        "missed": [
+          "search_attraction",
+          "search_restaurant",
+          "book_restaurant"
+        ]
+      }
+    },
+    {
+      "id": "MUL2320.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 534,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 409,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL2321.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 280,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 412,
+        "missed": [
+          "search_restaurant",
+          "book_restaurant"
+        ]
+      }
+    },
+    {
+      "id": "MUL2347.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "tool_loop",
+        "action_tokens": 592,
+        "missed": [
+          "search_attraction"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 560,
+        "missed": [
+          "search_attraction"
+        ]
+      }
+    },
+    {
+      "id": "MUL2365.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 556,
+        "missed": [
+          "search_restaurant",
+          "book_restaurant"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 588,
+        "missed": [
+          "search_restaurant",
+          "book_restaurant"
+        ]
+      }
+    },
+    {
+      "id": "MUL2376.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.0,
+        "end": "tool_loop",
+        "action_tokens": 192,
+        "missed": [
+          "search_attraction",
+          "search_restaurant",
+          "book_restaurant"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "customer_end",
+        "action_tokens": 522,
+        "missed": [
+          "search_attraction"
+        ]
+      }
+    },
+    {
+      "id": "MUL2405.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 355,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 472,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL2410.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 181,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 386,
+        "missed": [
+          "search_restaurant"
+        ]
+      }
+    },
+    {
+      "id": "MUL2439.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 232,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 292,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL2442.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 336,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 471,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL2466.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 196,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 275,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL2609.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "customer_end",
+        "action_tokens": 296,
+        "missed": [
+          "search_attraction"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "turn_limit",
+        "action_tokens": 526,
+        "missed": [
+          "search_attraction"
+        ]
+      }
+    },
+    {
+      "id": "MUL2637.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 514,
+        "missed": [
+          "search_attraction"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 480,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL2646.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 412,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 496,
+        "missed": []
+      }
+    },
+    {
+      "id": "MUL2658.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 206,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "customer_end",
+        "action_tokens": 306,
+        "missed": [
+          "search_hotel"
+        ]
+      }
+    },
+    {
+      "id": "MUL2664.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 670,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 664,
+        "missed": [
+          "search_hotel"
+        ]
+      }
+    },
+    {
+      "id": "MUL2665.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 150,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 461,
+        "missed": [
+          "search_hotel"
+        ]
+      }
+    },
+    {
+      "id": "MUL2675.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.0,
+        "end": "turn_limit",
+        "action_tokens": 418,
+        "missed": [
+          "search_hotel",
+          "search_attraction"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 464,
+        "missed": [
+          "search_hotel"
+        ]
+      }
+    },
+    {
+      "id": "PMUL0048.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 280,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 398,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL0069.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 304,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 349,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL0076.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 717,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "customer_end",
+        "action_tokens": 614,
+        "missed": [
+          "search_hotel"
+        ]
+      }
+    },
+    {
+      "id": "PMUL0079.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 491,
+        "missed": [
+          "search_restaurant",
+          "book_restaurant"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 332,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL0089.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 364,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.75,
+        "end": "turn_limit",
+        "action_tokens": 659,
+        "missed": [
+          "book_restaurant"
+        ]
+      }
+    },
+    {
+      "id": "PMUL0090.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 782,
+        "missed": [
+          "book_hotel",
+          "search_restaurant"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 435,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL0109.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "context_limit",
+        "action_tokens": 712,
+        "missed": [
+          "search_hotel"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 525,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL0204.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 282,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 296,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL0265.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.75,
+        "end": "customer_end",
+        "action_tokens": 202,
+        "missed": [
+          "search_hotel"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 365,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL0410.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.0,
+        "end": "tool_loop",
+        "action_tokens": 231,
+        "missed": [
+          "search_hotel",
+          "book_hotel",
+          "search_restaurant",
+          "book_restaurant"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 542,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL0441.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "tool_loop",
+        "action_tokens": 478,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 219,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL0457.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 595,
+        "missed": [
+          "search_restaurant",
+          "book_restaurant"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "turn_limit",
+        "action_tokens": 583,
+        "missed": [
+          "book_restaurant"
+        ]
+      }
+    },
+    {
+      "id": "PMUL0506.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.25,
+        "end": "tool_loop",
+        "action_tokens": 393,
+        "missed": [
+          "book_train",
+          "search_restaurant",
+          "book_restaurant"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 472,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL0509.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 776,
+        "missed": [
+          "book_train",
+          "search_restaurant"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 502,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL0518.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 680,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 733,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL0522.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 611,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 689,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL0548.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 203,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 327,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL0550.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 702,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 591,
+        "missed": [
+          "search_train",
+          "book_restaurant"
+        ]
+      }
+    },
+    {
+      "id": "PMUL0558.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 681,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "turn_limit",
+        "action_tokens": 648,
+        "missed": [
+          "search_train"
+        ]
+      }
+    },
+    {
+      "id": "PMUL0566.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 218,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 381,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL0573.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 318,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "customer_limit",
+        "action_tokens": 175,
+        "missed": [
+          "search_restaurant",
+          "book_restaurant"
+        ]
+      }
+    },
+    {
+      "id": "PMUL0578.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 210,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 680,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL0599.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 547,
+        "missed": [
+          "search_restaurant",
+          "book_restaurant"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 432,
+        "missed": [
+          "search_restaurant",
+          "book_restaurant"
+        ]
+      }
+    },
+    {
+      "id": "PMUL0615.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 696,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 649,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL0630.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.0,
+        "end": "turn_limit",
+        "action_tokens": 716,
+        "missed": [
+          "search_train",
+          "book_train",
+          "search_restaurant"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.0,
+        "end": "turn_limit",
+        "action_tokens": 741,
+        "missed": [
+          "search_train",
+          "book_train",
+          "search_restaurant"
+        ]
+      }
+    },
+    {
+      "id": "PMUL0674.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 650,
+        "missed": [
+          "search_train",
+          "book_restaurant"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 870,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL0685.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 548,
+        "missed": [
+          "search_train",
+          "book_restaurant"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 725,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL0692.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 228,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 243,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL0713.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 179,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 431,
+        "missed": [
+          "book_train",
+          "search_restaurant"
+        ]
+      }
+    },
+    {
+      "id": "PMUL0732.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 781,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 789,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL0745.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 201,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.75,
+        "end": "turn_limit",
+        "action_tokens": 690,
+        "missed": [
+          "book_restaurant"
+        ]
+      }
+    },
+    {
+      "id": "PMUL0768.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.0,
+        "end": "tool_loop",
+        "action_tokens": 299,
+        "missed": [
+          "search_train",
+          "search_restaurant",
+          "book_restaurant"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "turn_limit",
+        "action_tokens": 690,
+        "missed": [
+          "search_train"
+        ]
+      }
+    },
+    {
+      "id": "PMUL0782.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 696,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 690,
+        "missed": [
+          "search_train",
+          "book_train"
+        ]
+      }
+    },
+    {
+      "id": "PMUL0795.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 724,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 429,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL0815.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 587,
+        "missed": [
+          "search_train",
+          "book_train"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 583,
+        "missed": [
+          "search_train",
+          "book_train"
+        ]
+      }
+    },
+    {
+      "id": "PMUL0832.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 222,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 531,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL0844.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 216,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 618,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL0864.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 697,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 671,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL0873.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 654,
+        "missed": [
+          "search_restaurant",
+          "book_restaurant"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 686,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL0875.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 151,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 419,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL0899.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.25,
+        "end": "turn_limit",
+        "action_tokens": 846,
+        "missed": [
+          "book_train",
+          "search_restaurant",
+          "book_restaurant"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 285,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL0919.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 788,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "customer_limit",
+        "action_tokens": 514,
+        "missed": [
+          "search_train"
+        ]
+      }
+    },
+    {
+      "id": "PMUL0938.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.25,
+        "end": "tool_loop",
+        "action_tokens": 280,
+        "missed": [
+          "search_train",
+          "book_train",
+          "book_restaurant"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 438,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL0982.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 223,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 363,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL0994.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.25,
+        "end": "turn_limit",
+        "action_tokens": 668,
+        "missed": [
+          "book_train",
+          "search_restaurant",
+          "book_restaurant"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 304,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL0998.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 443,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 344,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1002.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "customer_end",
+        "action_tokens": 355,
+        "missed": [
+          "search_attraction"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "customer_end",
+        "action_tokens": 240,
+        "missed": [
+          "search_attraction"
+        ]
+      }
+    },
+    {
+      "id": "PMUL1008.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "customer_end",
+        "action_tokens": 309,
+        "missed": [
+          "search_attraction"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 524,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1036.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "customer_end",
+        "action_tokens": 260,
+        "missed": [
+          "search_attraction"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_limit",
+        "action_tokens": 460,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1046.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 701,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.0,
+        "end": "turn_limit",
+        "action_tokens": 723,
+        "missed": [
+          "search_attraction",
+          "search_train",
+          "book_train"
+        ]
+      }
+    },
+    {
+      "id": "PMUL1067.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 556,
+        "missed": [
+          "search_train",
+          "book_train"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 405,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1087.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.0,
+        "end": "turn_limit",
+        "action_tokens": 585,
+        "missed": [
+          "search_attraction",
+          "search_train",
+          "book_train"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.0,
+        "end": "customer_limit",
+        "action_tokens": 236,
+        "missed": [
+          "search_attraction",
+          "search_train",
+          "book_train"
+        ]
+      }
+    },
+    {
+      "id": "PMUL1091.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.0,
+        "end": "turn_limit",
+        "action_tokens": 605,
+        "missed": [
+          "search_attraction",
+          "search_train",
+          "book_train"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 543,
+        "missed": [
+          "search_train",
+          "book_train"
+        ]
+      }
+    },
+    {
+      "id": "PMUL1105.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 280,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 256,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1106.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 293,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 324,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1109.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 301,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 836,
+        "missed": [
+          "search_attraction"
+        ]
+      }
+    },
+    {
+      "id": "PMUL1113.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 270,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 641,
+        "missed": [
+          "search_train",
+          "book_train"
+        ]
+      }
+    },
+    {
+      "id": "PMUL1118.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 724,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "customer_end",
+        "action_tokens": 597,
+        "missed": [
+          "search_train"
+        ]
+      }
+    },
+    {
+      "id": "PMUL1136.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 268,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "customer_end",
+        "action_tokens": 436,
+        "missed": [
+          "search_train"
+        ]
+      }
+    },
+    {
+      "id": "PMUL1137.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 282,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 477,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1147.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 207,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 409,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1148.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 922,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 560,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1172.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 322,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 384,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1173.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 672,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_limit",
+        "action_tokens": 335,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1180.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 837,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 187,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1182.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 280,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 582,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1183.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 341,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 695,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1194.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 157,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 614,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1200.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 175,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 628,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1210.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "context_limit",
+        "action_tokens": 808,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 571,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1232.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 287,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 618,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1241.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "turn_limit",
+        "action_tokens": 677,
+        "missed": [
+          "search_attraction"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 416,
+        "missed": [
+          "search_attraction",
+          "book_train"
+        ]
+      }
+    },
+    {
+      "id": "PMUL1247.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 605,
+        "missed": [
+          "search_train"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 684,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1253.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "customer_end",
+        "action_tokens": 206,
+        "missed": [
+          "search_attraction"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.0,
+        "end": "customer_limit",
+        "action_tokens": 134,
+        "missed": [
+          "search_attraction",
+          "search_train",
+          "book_train"
+        ]
+      }
+    },
+    {
+      "id": "PMUL1256.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "turn_limit",
+        "action_tokens": 905,
+        "missed": [
+          "book_train"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 340,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1259.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "customer_end",
+        "action_tokens": 242,
+        "missed": [
+          "search_attraction"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 440,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1266.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 502,
+        "missed": [
+          "search_attraction",
+          "book_train"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "turn_limit",
+        "action_tokens": 436,
+        "missed": [
+          "search_attraction"
+        ]
+      }
+    },
+    {
+      "id": "PMUL1273.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 486,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 538,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1276.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 474,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 584,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1283.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 751,
+        "missed": [
+          "search_train",
+          "book_train"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 406,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1284.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "turn_limit",
+        "action_tokens": 870,
+        "missed": [
+          "search_attraction"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 637,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1311.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 597,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "tool_loop",
+        "action_tokens": 558,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1316.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 474,
+        "missed": [
+          "search_attraction"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 470,
+        "missed": [
+          "search_attraction"
+        ]
+      }
+    },
+    {
+      "id": "PMUL1320.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 303,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 527,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1323.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "turn_limit",
+        "action_tokens": 703,
+        "missed": [
+          "book_train"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "turn_limit",
+        "action_tokens": 575,
+        "missed": [
+          "book_train"
+        ]
+      }
+    },
+    {
+      "id": "PMUL1329.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 476,
+        "missed": [
+          "search_attraction"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 710,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1330.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 403,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 444,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1332.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 237,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 691,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1342.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 724,
+        "missed": [
+          "search_attraction"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.0,
+        "end": "turn_limit",
+        "action_tokens": 627,
+        "missed": [
+          "search_attraction",
+          "search_train"
+        ]
+      }
+    },
+    {
+      "id": "PMUL1344.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 834,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.0,
+        "end": "turn_limit",
+        "action_tokens": 626,
+        "missed": [
+          "search_attraction",
+          "search_train",
+          "book_train"
+        ]
+      }
+    },
+    {
+      "id": "PMUL1347.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 280,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "customer_end",
+        "action_tokens": 432,
+        "missed": [
+          "search_attraction"
+        ]
+      }
+    },
+    {
+      "id": "PMUL1359.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "tool_loop",
+        "action_tokens": 188,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 204,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1370.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 255,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 384,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1373.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 270,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 448,
+        "missed": [
+          "search_attraction",
+          "book_train"
+        ]
+      }
+    },
+    {
+      "id": "PMUL1374.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 780,
+        "missed": [
+          "search_attraction",
+          "book_train"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 419,
+        "missed": [
+          "search_attraction",
+          "book_train"
+        ]
+      }
+    },
+    {
+      "id": "PMUL1385.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "turn_limit",
+        "action_tokens": 696,
+        "missed": [
+          "book_train"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 587,
+        "missed": [
+          "search_train",
+          "book_train"
+        ]
+      }
+    },
+    {
+      "id": "PMUL1412.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 256,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "turn_limit",
+        "action_tokens": 578,
+        "missed": [
+          "book_train"
+        ]
+      }
+    },
+    {
+      "id": "PMUL1420.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 299,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 603,
+        "missed": [
+          "search_attraction"
+        ]
+      }
+    },
+    {
+      "id": "PMUL1424.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 653,
+        "missed": [
+          "search_attraction",
+          "book_train"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 546,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1435.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 166,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_limit",
+        "action_tokens": 447,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1455.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 237,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 563,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1462.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "context_limit",
+        "action_tokens": 904,
+        "missed": [
+          "book_train"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 218,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1463.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 300,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 385,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1470.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 187,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "tool_loop",
+        "action_tokens": 563,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1477.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 252,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 360,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1484.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 243,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "customer_limit",
+        "action_tokens": 109,
+        "missed": [
+          "search_attraction"
+        ]
+      }
+    },
+    {
+      "id": "PMUL1486.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 701,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "tool_loop",
+        "action_tokens": 451,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1521.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 661,
+        "missed": [
+          "search_hotel"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 234,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1526.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 238,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 757,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1533.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "customer_end",
+        "action_tokens": 711,
+        "missed": [
+          "search_hotel",
+          "book_train"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "customer_limit",
+        "action_tokens": 329,
+        "missed": [
+          "search_hotel"
+        ]
+      }
+    },
+    {
+      "id": "PMUL1537.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 226,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 421,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1593.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.0,
+        "end": "tool_loop",
+        "action_tokens": 351,
+        "missed": [
+          "search_hotel",
+          "book_hotel",
+          "search_train"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 684,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1600.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 290,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "turn_limit",
+        "action_tokens": 683,
+        "missed": [
+          "book_hotel"
+        ]
+      }
+    },
+    {
+      "id": "PMUL1613.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 250,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "turn_limit",
+        "action_tokens": 731,
+        "missed": [
+          "book_hotel"
+        ]
+      }
+    },
+    {
+      "id": "PMUL1623.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "turn_limit",
+        "action_tokens": 537,
+        "missed": [
+          "book_train"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 638,
+        "missed": [
+          "search_train",
+          "book_train"
+        ]
+      }
+    },
+    {
+      "id": "PMUL1657.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "turn_limit",
+        "action_tokens": 493,
+        "missed": [
+          "book_train"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 333,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1739.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.0,
+        "end": "turn_limit",
+        "action_tokens": 697,
+        "missed": [
+          "search_hotel",
+          "book_hotel",
+          "search_train",
+          "book_train"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.0,
+        "end": "turn_limit",
+        "action_tokens": 513,
+        "missed": [
+          "search_hotel",
+          "book_hotel",
+          "search_train",
+          "book_train"
+        ]
+      }
+    },
+    {
+      "id": "PMUL1755.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "turn_limit",
+        "action_tokens": 678,
+        "missed": [
+          "book_train"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 648,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1762.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 264,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 604,
+        "missed": [
+          "search_train",
+          "book_train"
+        ]
+      }
+    },
+    {
+      "id": "PMUL1763.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 265,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 405,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1772.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.0,
+        "end": "turn_limit",
+        "action_tokens": 613,
+        "missed": [
+          "search_hotel",
+          "book_hotel",
+          "search_train",
+          "book_train"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.25,
+        "end": "turn_limit",
+        "action_tokens": 560,
+        "missed": [
+          "book_hotel",
+          "search_train",
+          "book_train"
+        ]
+      }
+    },
+    {
+      "id": "PMUL1775.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.75,
+        "end": "customer_end",
+        "action_tokens": 214,
+        "missed": [
+          "search_hotel"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "tool_loop",
+        "action_tokens": 736,
+        "missed": [
+          "search_hotel",
+          "book_hotel"
+        ]
+      }
+    },
+    {
+      "id": "PMUL1779.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.0,
+        "end": "tool_loop",
+        "action_tokens": 300,
+        "missed": [
+          "search_hotel",
+          "book_hotel",
+          "search_train",
+          "book_train"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.75,
+        "end": "customer_end",
+        "action_tokens": 379,
+        "missed": [
+          "search_train"
+        ]
+      }
+    },
+    {
+      "id": "PMUL1788.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "turn_limit",
+        "action_tokens": 793,
+        "missed": [
+          "search_hotel"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 733,
+        "missed": [
+          "search_hotel",
+          "book_hotel"
+        ]
+      }
+    },
+    {
+      "id": "PMUL1801.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.25,
+        "end": "tool_loop",
+        "action_tokens": 469,
+        "missed": [
+          "search_hotel",
+          "book_hotel",
+          "book_train"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 511,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1804.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 594,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 777,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1809.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 338,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "customer_limit",
+        "action_tokens": 419,
+        "missed": [
+          "search_hotel",
+          "book_hotel"
+        ]
+      }
+    },
+    {
+      "id": "PMUL1811.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 312,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 353,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1812.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 175,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 683,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1834.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.25,
+        "end": "customer_end",
+        "action_tokens": 510,
+        "missed": [
+          "search_hotel",
+          "book_hotel",
+          "book_train"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 448,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1844.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 785,
+        "missed": [
+          "search_train",
+          "book_train"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 456,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1853.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "turn_limit",
+        "action_tokens": 629,
+        "missed": [
+          "search_hotel"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 719,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1854.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "turn_limit",
+        "action_tokens": 695,
+        "missed": [
+          "search_hotel"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 699,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1867.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "turn_limit",
+        "action_tokens": 814,
+        "missed": [
+          "book_train"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 557,
+        "missed": [
+          "search_train",
+          "book_train"
+        ]
+      }
+    },
+    {
+      "id": "PMUL1869.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "customer_end",
+        "action_tokens": 183,
+        "missed": [
+          "search_hotel"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 651,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1883.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 271,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 163,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1895.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 235,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 286,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1920.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 377,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.75,
+        "end": "turn_limit",
+        "action_tokens": 413,
+        "missed": [
+          "book_train"
+        ]
+      }
+    },
+    {
+      "id": "PMUL1931.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "context_limit",
+        "action_tokens": 889,
+        "missed": [
+          "book_hotel",
+          "book_train"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 335,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1944.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 801,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 614,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1949.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 468,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.0,
+        "end": "turn_limit",
+        "action_tokens": 584,
+        "missed": [
+          "search_hotel",
+          "book_hotel",
+          "search_train",
+          "book_train"
+        ]
+      }
+    },
+    {
+      "id": "PMUL1952.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "turn_limit",
+        "action_tokens": 777,
+        "missed": [
+          "book_train"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 612,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1966.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.5,
+        "end": "turn_limit",
+        "action_tokens": 588,
+        "missed": [
+          "search_train",
+          "book_train"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.25,
+        "end": "turn_limit",
+        "action_tokens": 601,
+        "missed": [
+          "book_hotel",
+          "search_train",
+          "book_train"
+        ]
+      }
+    },
+    {
+      "id": "PMUL1978.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 457,
+        "missed": [
+          "search_hotel",
+          "book_hotel"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "turn_limit",
+        "action_tokens": 632,
+        "missed": [
+          "search_hotel"
+        ]
+      }
+    },
+    {
+      "id": "PMUL1980.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.25,
+        "end": "tool_loop",
+        "action_tokens": 261,
+        "missed": [
+          "search_hotel",
+          "book_hotel",
+          "book_train"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.25,
+        "end": "turn_limit",
+        "action_tokens": 504,
+        "missed": [
+          "search_hotel",
+          "book_hotel",
+          "book_train"
+        ]
+      }
+    },
+    {
+      "id": "PMUL1981.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 280,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 486,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1982.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 777,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 771,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1983.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 814,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 596,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL1987.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.0,
+        "end": "context_limit",
+        "action_tokens": 652,
+        "missed": [
+          "search_hotel",
+          "book_hotel",
+          "search_train",
+          "book_train"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.0,
+        "end": "turn_limit",
+        "action_tokens": 656,
+        "missed": [
+          "search_hotel",
+          "book_hotel",
+          "search_train",
+          "book_train"
+        ]
+      }
+    },
+    {
+      "id": "PMUL1998.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "context_limit",
+        "action_tokens": 746,
+        "missed": [
+          "search_train",
+          "book_train"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 587,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL2000.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 607,
+        "missed": []
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "customer_end",
+        "action_tokens": 370,
+        "missed": [
+          "search_train"
+        ]
+      }
+    },
+    {
+      "id": "PMUL2006.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "turn_limit",
+        "action_tokens": 452,
+        "missed": [
+          "book_restaurant"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 435,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL2009.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 178,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 173,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL2080.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 549,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 248,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL2119.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 303,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 345,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL2123.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 301,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 381,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL2124.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 676,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 489,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL2194.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 295,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 529,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL2272.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 273,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 580,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL2279.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 256,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 318,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL2311.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 288,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 337,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL2330.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.0,
+        "end": "tool_loop",
+        "action_tokens": 298,
+        "missed": [
+          "search_attraction",
+          "search_restaurant",
+          "book_restaurant"
+        ]
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 549,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL2351.json",
+      "qwen": {
+        "success": 0,
+        "coverage": 0.6666666666666666,
+        "end": "tool_loop",
+        "action_tokens": 482,
+        "missed": [
+          "search_restaurant"
+        ]
+      },
+      "longcat": {
+        "success": 0,
+        "coverage": 0.3333333333333333,
+        "end": "turn_limit",
+        "action_tokens": 464,
+        "missed": [
+          "search_restaurant",
+          "book_restaurant"
+        ]
+      }
+    },
+    {
+      "id": "PMUL2362.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 502,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "turn_limit",
+        "action_tokens": 520,
+        "missed": []
+      }
+    },
+    {
+      "id": "PMUL2380.json",
+      "qwen": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 232,
+        "missed": []
+      },
+      "longcat": {
+        "success": 1,
+        "coverage": 1.0,
+        "end": "customer_end",
+        "action_tokens": 288,
+        "missed": []
+      }
+    }
+  ]
+}
