@@ -82,6 +82,12 @@ The official 8B assistant improved from 232/450 to 262/450, while output-limit e
 1. **Repeated tool calls.** Both arms started from the same B24 weights with the same task order and reset optimizers. Adding a whole-task reward and a penalty for adjacent duplicate calls raised B63 development success from 30/64 to 36/64 and reduced the repeat rate from 41.6% to 14.3%.
 2. **Invalid calls and repairs.** Penalizing invalid calls alone reduced training invalid calls from 736 to 666. Development still had eight invalid calls and whole-task success fell from 43 to 40. Later reward variants covered stalled searches, repeated booking failures, and successful repairs after rejection.
 
+## Training curves
+
+The development curves start at the SFT checkpoint and use the same 64 tasks throughout. Both reward branches resume from B135. They each solve **49/64** at B247 and **46/64** at B303.
+
+[Fixed development curves (Chinese)](results/training-validation.zh-CN.png) · [GRPO rollout diagnostics (Chinese)](results/training-rollouts.zh-CN.png) · [Curve data](results/training-curves.json)
+
 ## Reproduce
 
 The [reproduction guide](docs/reproduce.md) lists the pinned upstream revision, data checks, SFT, customer serving, GRPO and evaluation commands. This repository provides the code, configuration and evaluation data. Retrieve original data and model weights upstream and supply historical branch checkpoints separately.
