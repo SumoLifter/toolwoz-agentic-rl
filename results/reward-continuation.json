@@ -1,0 +1,146 @@
+{
+  "protocol": {
+    "tasks": 450,
+    "task_ids_sha256": "5970800880ca5e804ba5fadfc37d02b692e4bdfcd405d866f5c0f53a141f2d62",
+    "customer": "Qwen3-8B",
+    "assistant_action_max_tokens": 256,
+    "customer_max_tokens": 256,
+    "assistant_context_tokens": 4096,
+    "decode": "greedy",
+    "policy_generation_batch": "4 actions, 2 for prompts over 2500 tokens"
+  },
+  "models": {
+    "repair_b247": {
+      "n": 450,
+      "success": 284,
+      "success_rate": 0.6311111111111111,
+      "success_wilson_95": [
+        0.5855962932259174,
+        0.674406396494459
+      ],
+      "coverage": 0.7903703703703711,
+      "mean_assistant_tokens": 447.32,
+      "tool_calls": 2891,
+      "invalid_calls": 96,
+      "invalid_rate": 0.033206502940159116,
+      "endings": {
+        "customer_end": 234,
+        "tool_loop": 28,
+        "turn_limit": 176,
+        "context_limit": 12
+      },
+      "wall_seconds": 3422.3067860603333,
+      "workers": 3
+    },
+    "official_qwen3_8b": {
+      "n": 450,
+      "success": 262,
+      "success_rate": 0.5822222222222222,
+      "success_wilson_95": [
+        0.5361463035433514,
+        0.6269062306880713
+      ],
+      "coverage": 0.7316666666666667,
+      "mean_assistant_tokens": 575.0955555555555,
+      "tool_calls": 2640,
+      "invalid_calls": 472,
+      "invalid_rate": 0.1787878787878788,
+      "endings": {
+        "turn_limit": 83,
+        "customer_end": 275,
+        "context_limit": 16,
+        "tool_loop": 76
+      },
+      "wall_seconds": 5122.856052160263,
+      "workers": 3
+    },
+    "repair_b303": {
+      "n": 450,
+      "success": 284,
+      "success_rate": 0.6311111111111111,
+      "success_wilson_95": [
+        0.5855962932259174,
+        0.674406396494459
+      ],
+      "coverage": 0.7861111111111118,
+      "mean_assistant_tokens": 451.1533333333333,
+      "tool_calls": 2971,
+      "invalid_calls": 91,
+      "invalid_rate": 0.030629417704476608,
+      "endings": {
+        "turn_limit": 177,
+        "tool_loop": 27,
+        "customer_end": 231,
+        "context_limit": 15
+      },
+      "wall_seconds": 3492.2100360393524,
+      "workers": 3
+    },
+    "completion40_b247": {
+      "n": 450,
+      "success": 278,
+      "success_rate": 0.6177777777777778,
+      "success_wilson_95": [
+        0.5720633126568468,
+        0.6614984255665421
+      ],
+      "coverage": 0.7862962962962969,
+      "mean_assistant_tokens": 420.3222222222222,
+      "tool_calls": 2623,
+      "invalid_calls": 75,
+      "invalid_rate": 0.0285932138772398,
+      "endings": {
+        "turn_limit": 184,
+        "customer_end": 254,
+        "tool_loop": 8,
+        "context_limit": 4
+      },
+      "wall_seconds": 3296.2529485225677,
+      "workers": 3
+    },
+    "completion40_b303": {
+      "n": 450,
+      "success": 281,
+      "success_rate": 0.6244444444444445,
+      "success_wilson_95": [
+        0.5788253438856845,
+        0.6679568700861984
+      ],
+      "coverage": 0.7955555555555559,
+      "mean_assistant_tokens": 419.44,
+      "tool_calls": 2707,
+      "invalid_calls": 53,
+      "invalid_rate": 0.019578869597340228,
+      "endings": {
+        "turn_limit": 192,
+        "customer_end": 245,
+        "context_limit": 6,
+        "tool_loop": 7
+      },
+      "wall_seconds": 3501.8644165992737,
+      "workers": 3
+    }
+  },
+  "paired": {
+    "repair_b303_vs_repair_b247": {
+      "gained": 37,
+      "lost": 37,
+      "exact_mcnemar_p": 1
+    },
+    "completion40_b303_vs_completion40_b247": {
+      "gained": 41,
+      "lost": 38,
+      "exact_mcnemar_p": 0.8221442424521855
+    },
+    "completion40_b247_vs_repair_b247": {
+      "gained": 44,
+      "lost": 50,
+      "exact_mcnemar_p": 0.606295937693966
+    },
+    "completion40_b303_vs_repair_b303": {
+      "gained": 47,
+      "lost": 50,
+      "exact_mcnemar_p": 0.8392136618440833
+    }
+  }
+}

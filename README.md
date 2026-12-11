@@ -58,6 +58,20 @@ At the 256-token cap, the two policies used the same 450 tasks, Qwen3-8B custome
 
 The 256-token runs took 57.0 minutes for B247 and 85.4 minutes for official 8B, including model loading, customer interaction and result writing across three V100 policy workers, excluding customer-service startup. The earlier 128-token B247 run used larger policy generation batches (32/16), so changes across its 128 and 256 runs also include a batching change. Each checkpoint/configuration was run once on a reused test set; customer follow-ups can change with assistant actions. These numbers describe this local simulator and scoring protocol.
 
+## Reward continuation
+
+The 20% whole-task reward with repair penalties reached **284/450 (63.11%)** at both B247 and B303. The 40% whole-task reward branch reached **281/450 (62.44%)** at B303, with the shortest mean assistant output and the lowest invalid-call rate in this comparison.
+
+| Policy checkpoint | Tasks solved | Mean goal completion | Mean assistant tokens per task | Invalid / all calls | Evaluation time |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 20% reward with repair · B247 | 284/450 (63.11%) | 79.04% | 447.3 | 96/2,891 (3.32%) | 57.0 min |
+| 20% reward with repair · B303 | 284/450 (63.11%) | 78.61% | 451.2 | 91/2,971 (3.06%) | 58.2 min |
+| 40% whole-task reward · B247 | 278/450 (61.78%) | 78.63% | 420.3 | 75/2,623 (2.86%) | 54.9 min |
+| 40% whole-task reward · B303 | 281/450 (62.44%) | 79.56% | 419.4 | 53/2,707 (1.96%) | 58.4 min |
+| Official Qwen3-8B | 262/450 (58.22%) | 73.17% | 575.1 | 472/2,640 (17.88%) | 85.4 min |
+
+All rows use the same 450 tasks, Qwen3-8B customer, 256-token action cap and tool scorer. Evaluation times include policy loading, customer interaction and result writing. From B247 to B303, the repair branch gained 37 tasks and lost 37. The 40% branch gained 41 and lost 38. The branches also use different action penalties. [Metrics and paired counts](results/reward-continuation.json).
+
 ## Different customer simulator
 
 The same repair B247 policy solved **279/450 tasks (62.00%)** with a LongCat-2.5 API customer and **284/450 (63.11%)** with the local Qwen3-8B customer. LongCat gained 88 tasks and lost 93 relative to Qwen (exact McNemar p=0.766). Mean assistant output was 507.1 and 447.3 tokens per task, respectively. Customer messages, customer output budgets and worker counts differed, and the test set had been used before. See the [paired analysis in Chinese](docs/cross-customer-analysis.zh-CN.md) and [per-task outcomes](results/cross-customer.json).
