@@ -119,6 +119,34 @@
       },
       "wall_seconds": 3501.8644165992737,
       "workers": 3
+    },
+    "repair_b247_longcat25": {
+      "n": 450,
+      "success": 279,
+      "success_rate": 0.62,
+      "success_wilson_95": [
+        0.5743163378873384,
+        0.6636522255855486
+      ],
+      "coverage": 0.7716666666666666,
+      "mean_assistant_tokens": 507.05555555555554,
+      "tool_calls": 3030,
+      "invalid_calls": 74,
+      "invalid_rate": 0.02442244224422442,
+      "endings": {
+        "customer_limit": 22,
+        "turn_limit": 263,
+        "customer_end": 149,
+        "tool_loop": 12,
+        "context_limit": 4
+      },
+      "wall_seconds": 8948.173076629639,
+      "workers": 2,
+      "customer_protocol_override": {
+        "customer": "LongCat-2.5",
+        "customer_max_tokens": 1024,
+        "customer_budget_includes_reasoning": true
+      }
     }
   },
   "paired": {
@@ -141,6 +169,11 @@
       "gained": 47,
       "lost": 50,
       "exact_mcnemar_p": 0.8392136618440833
+    },
+    "repair_b247_longcat25_vs_repair_b247": {
+      "gained": 88,
+      "lost": 93,
+      "exact_mcnemar_p": 0.7663200944429479
     }
   }
 }

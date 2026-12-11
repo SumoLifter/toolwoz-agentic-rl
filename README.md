@@ -8,6 +8,8 @@ On the same 450 official ToolWOZ test tasks, whole-task success was **2.22% → 
 
 In a later matched retest with the per-action output cap raised from 128 to **256 tokens**, repair B247 solved **284/450 (63.11%)** and the official Qwen3-8B solved **262/450 (58.22%)**. The detailed comparison is [below](#output-limit-retest) and in [aggregate data](results/output-limit.json).
 
+The same repair B247 checkpoint solved **279/450 (62.00%)** with a LongCat-2.5 customer on the same tasks. [Cross-customer evaluation](#different-customer-simulator)
+
 ![Whole-task success and mean goal completion for the original model, SFT, dev-selected GRPO and later repair checkpoints on 450 ToolWOZ tasks](results/benchmark.png)
 
 ## What was trained
@@ -62,15 +64,16 @@ The 256-token runs took 57.0 minutes for B247 and 85.4 minutes for official 8B, 
 
 The 20% whole-task reward with repair penalties reached **284/450 (63.11%)** at both B247 and B303. The 40% whole-task reward branch reached **281/450 (62.44%)** at B303, with the shortest mean assistant output and the lowest invalid-call rate in this comparison.
 
-| Policy checkpoint | Tasks solved | Mean goal completion | Mean assistant tokens per task | Invalid / all calls | Evaluation time |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| 20% reward with repair · B247 | 284/450 (63.11%) | 79.04% | 447.3 | 96/2,891 (3.32%) | 57.0 min |
-| 20% reward with repair · B303 | 284/450 (63.11%) | 78.61% | 451.2 | 91/2,971 (3.06%) | 58.2 min |
-| 40% whole-task reward · B247 | 278/450 (61.78%) | 78.63% | 420.3 | 75/2,623 (2.86%) | 54.9 min |
-| 40% whole-task reward · B303 | 281/450 (62.44%) | 79.56% | 419.4 | 53/2,707 (1.96%) | 58.4 min |
-| Official Qwen3-8B | 262/450 (58.22%) | 73.17% | 575.1 | 472/2,640 (17.88%) | 85.4 min |
+| Policy checkpoint | Customer | Tasks solved | Mean goal completion | Mean assistant tokens per task | Invalid / all calls | Evaluation time |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 20% reward with repair · B247 | Qwen3-8B | 284/450 (63.11%) | 79.04% | 447.3 | 96/2,891 (3.32%) | 57.0 min |
+| 20% reward with repair · B303 | Qwen3-8B | 284/450 (63.11%) | 78.61% | 451.2 | 91/2,971 (3.06%) | 58.2 min |
+| 40% whole-task reward · B247 | Qwen3-8B | 278/450 (61.78%) | 78.63% | 420.3 | 75/2,623 (2.86%) | 54.9 min |
+| 40% whole-task reward · B303 | Qwen3-8B | 281/450 (62.44%) | 79.56% | 419.4 | 53/2,707 (1.96%) | 58.4 min |
+| 20% reward with repair · B247 | LongCat-2.5 | 279/450 (62.00%) | 77.17% | 507.1 | 74/3,030 (2.44%) | 149.1 min |
+| Official Qwen3-8B | Qwen3-8B | 262/450 (58.22%) | 73.17% | 575.1 | 472/2,640 (17.88%) | 85.4 min |
 
-All rows use the same 450 tasks, Qwen3-8B customer, 256-token action cap and tool scorer. Evaluation times include policy loading, customer interaction and result writing. From B247 to B303, the repair branch gained 37 tasks and lost 37. The 40% branch gained 41 and lost 38. The branches also use different action penalties. [Metrics and paired counts](results/reward-continuation.json).
+All rows use the same 450 tasks, 256-token assistant action cap and tool scorer. The paired customer comparison is below. Evaluation times include policy loading, customer interaction and result writing. From B247 to B303, the repair branch gained 37 tasks and lost 37. The 40% branch gained 41 and lost 38. The branches also use different action penalties. [Metrics and paired counts](results/reward-continuation.json).
 
 ## Different customer simulator
 
