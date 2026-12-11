@@ -1,6 +1,6 @@
 # Reproduce the ToolWOZ pipeline
 
-[English README](../README.md) · [中文 README](../README.zh-CN.md)
+[简体中文 README](../README.md) · [English README](../README.en.md)
 
 The release runs a fresh experiment from SFT with a selectable GRPO reward. The reported checkpoints came from several branches, including one paired fork from batch 24. The download instructions retrieve the public upstream inputs. Historical model weights and optimizer states are outside the release.
 
