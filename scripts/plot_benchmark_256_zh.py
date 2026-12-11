@@ -14,6 +14,7 @@ ROWS = (
     ("official_qwen3_8b", "官方 Qwen3-8B", "Qwen3-8B 模拟客户", "#69778B"),
     ("repair_b247", "Qwen3-0.6B · 纠错第 247 批", "Qwen3-8B 模拟客户", "#275CBC"),
     ("repair_b303", "Qwen3-0.6B · 纠错第 303 批", "Qwen3-8B 模拟客户", "#275CBC"),
+    ("completion40_b303", "Qwen3-0.6B · 40% 整题奖励第 303 批", "Qwen3-8B 模拟客户", "#8751A6"),
     ("repair_b247_longcat25", "Qwen3-0.6B · 纠错第 247 批", "LongCat-2.5 模拟客户", "#087D70"),
 )
 
@@ -47,7 +48,7 @@ def main():
     n = protocol["tasks"]
     assert all(r["n"] == n for r in results)
 
-    fig = plt.figure(figsize=(12.3, 5.1), facecolor="white")
+    fig = plt.figure(figsize=(12.3, 5.8), facecolor="white")
     grid = fig.add_gridspec(1, 3, left=.055, right=.965, top=.70, bottom=.18,
                             width_ratios=[1.04, 1.37, 1.22], wspace=.12)
     labels, success, coverage = (fig.add_subplot(grid[0, i]) for i in range(3))
@@ -58,14 +59,14 @@ def main():
     fig.text(.055, .837, f"{n} 道题 · 助手单次输出上限 {cap} token", fontsize=12, color=muted)
 
     for ax in (labels, success, coverage):
-        ax.set_ylim(3.52, -.52)
+        ax.set_ylim(len(ROWS) - .48, -.52)
         ax.set_yticks([])
         ax.spines[:].set_visible(False)
     labels.axis("off")
     labels.set_title("助手模型与模拟客户", loc="left", color=ink, fontsize=12, weight="bold", pad=12)
-    for i, (_, model, customer, color) in enumerate(ROWS):
+    for i, (key, model, customer, color) in enumerate(ROWS):
         labels.text(.0, i-.1, model, fontsize=12, color=ink, weight="bold", va="center")
-        labels.text(.0, i+.22, customer, fontsize=10, color=color if i == 3 else muted, va="center")
+        labels.text(.0, i+.22, customer, fontsize=10, color=color if key == "repair_b247_longcat25" else muted, va="center")
 
     for ax, metric, title in ((success, "success_rate", "整题成功率"),
                               (coverage, "coverage", "平均目标完成率")):
