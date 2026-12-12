@@ -1,15 +1,17 @@
-# 简体中文 README
+# ToolWOZ 多轮旅行客服智能体
 
-[项目首页](README.md)现默认以简体中文展示。[English README](README.en.md)
+[中文首页](README.md) · [English](README.en.md) · [复现指南](docs/reproduce.md)
+
+[测评结果](README.md#测评结果) · [多轮工具调用案例](README.md#从找民宿到订车票) · [训练方法](README.md#训练方法) · [训练曲线](README.md#训练曲线)
 
 ## 续训奖励对比
 
-[查看 256 token 测评总表](README.md#续训奖励对比)
+[同题对照与跨客户评测](README.md#同题对照与跨客户评测) · [256 token 对照图](results/benchmark-256.zh-CN.png) · [分支成绩](results/reward-continuation.json)
 
 ## 更换客户模拟器测试
 
-[查看 LongCat 跨客户逐题分析](docs/cross-customer-analysis.zh-CN.md)
+[跨客户逐题分析](docs/cross-customer-analysis.zh-CN.md) · [450 题配对结果](results/cross-customer.json)
 
 ## 输出长度复测
 
-[查看两套输出上限的完整数据](results/output-limit.json)
+[128 与 256 token 对照图](results/output-limit.png) · [完整结果](results/output-limit.json)

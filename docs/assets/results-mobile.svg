@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="198" viewBox="0 0 384 198" role="img" aria-labelledby="title desc">
+<title id="title">ToolWOZ tasks solved by Qwen3-0.6B at 128 tokens per action</title>
+<desc id="desc">Qwen3-8B simulated customer. Qwen3-0.6B 10 of 450, Full SFT 115 of 450, LoRA-GRPO 281 of 450.</desc>
+<style>
+  text {font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;fill:#294d78}
+  .score,.base {font-family:Georgia,"Times New Roman",serif}
+  .score {fill:#1f2937}
+  .base {fill:#576678}
+  .pct {fill:#a04420;font-weight:600}
+  .rule {stroke:#ccd3dc}
+  .track {stroke:#e4e8ee}
+  .value {stroke:#b84d24}
+  @media (prefers-color-scheme: dark) {
+    text {fill:#adcaef}
+    .score {fill:#ebeff5}
+    .base {fill:#a6b5c6}
+    .pct {fill:#ffac83}
+    .rule {stroke:#404c5e}
+    .track {stroke:#303b4b}
+    .value {stroke:#ff9a6e}
+  }
+</style>
+<g transform="translate(0 0)">
+<text x="2" y="34" font-size="19" font-weight="600">Qwen3-0.6B</text>
+<text x="199" y="36" font-size="32" class="score" text-anchor="end">10</text>
+<text x="206" y="35" font-size="21" class="base">/ 450</text>
+<text x="382" y="35" text-anchor="end" font-size="21" class="pct">2.22%</text>
+<path d="M2 53h380" stroke-width="4" class="track"/>
+<path d="M2 53h8.44" stroke-width="4" class="value"/>
+</g>
+<g transform="translate(0 66)">
+<text x="2" y="34" font-size="19" font-weight="600">Full SFT</text>
+<text x="199" y="36" font-size="32" class="score" text-anchor="end">115</text>
+<text x="206" y="35" font-size="21" class="base">/ 450</text>
+<text x="382" y="35" text-anchor="end" font-size="21" class="pct">25.56%</text>
+<path d="M2 53h380" stroke-width="4" class="track"/>
+<path d="M2 53h97.11" stroke-width="4" class="value"/>
+</g>
+<g transform="translate(0 132)">
+<text x="2" y="34" font-size="19" font-weight="600">LoRA-GRPO</text>
+<text x="199" y="36" font-size="32" class="score" text-anchor="end">281</text>
+<text x="206" y="35" font-size="21" class="base">/ 450</text>
+<text x="382" y="35" text-anchor="end" font-size="21" class="pct">62.44%</text>
+<path d="M2 53h380" stroke-width="4" class="track"/>
+<path d="M2 53h237.29" stroke-width="4" class="value"/>
+</g>
+</svg>

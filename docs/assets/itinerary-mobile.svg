@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="111" viewBox="0 0 400 111" role="img" aria-labelledby="title desc">
+<title id="title">PMUL4870 · Three tool goals</title>
+<desc id="desc">The assistant finds a guesthouse, looks up the train from Cambridge to Norwich and books three tickets.</desc>
+<style>
+  .drawing {stroke:#314f79;fill:none;stroke-width:2.35;stroke-linecap:round;stroke-linejoin:round}
+  .detail {stroke-width:1.72}
+  .accent,.route {stroke:#bc5027;fill:none;stroke-linecap:round}
+  .accent {stroke-width:2.45}
+  .node {fill:#bc5027}
+  text {fill:#263854;font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:15px;text-anchor:middle}
+  @media (prefers-color-scheme: dark) {
+    .drawing {stroke:#adcaef}
+    .accent,.route {stroke:#ff9a6e}
+    .node {fill:#ff9a6e}
+    text {fill:#dbe6f5}
+  }
+</style>
+<g transform="translate(65 38) scale(0.67)" class="drawing">
+<path d="M-58 40H58M-45 40V-8H-53L-37 -32H-16M16 -32H37L53 -8H45V40M-41 -25V-41H-33V-32M-44 -41H-30M-45 -8H-24M24 -8H45M-46 -15H-25M25 -15H46M-45 14H-24M24 14H45M-46 35H-24M24 35H46"/>
+<path d="M-24 40V-14H-31L0 -44 31 -14H24V40M-24 -14L0 -37 24 -14M-23 11H23M-22 14H22M-14 40V36H14V40M-11 36V32H11V36M-8 32V21a8 8 0 0 1 16 0V32M0 21V32M-8 21H8"/>
+<circle cx="0" cy="-19" r="6" class="accent"/>
+<path d="M-4 -19H4M0 -23V-15M-12 10V-4H-6V10M-3 10V-4H3V10M6 10V-4H12V10"/>
+<g class="detail"><path d="M-41 -2h11V9h-11zM-41 4h11M-35.5 -2V9M30 -2h11V9H30zM30 4h11M35.5 -2V9M-41 19h11v11h-11zM-41 24h11M-35.5 19v11M30 19h11v11H30zM30 24h11M35.5 19v11M-20 20v12m4 -12v12m32 -12v12m4 -12v12M-43 -4H-28M28 -4H43M-43 17H-28M28 17H43"/>
+<path class="accent" d="M-39 -23H-27M27 -23H39M-17 40H17"/></g>
+</g>
+<text x="65" y="98">search_hotel</text>
+<circle cx="112" cy="38" r="2.5" class="node"/>
+<path d="M118 38H147" class="route" stroke-width="1.5" stroke-dasharray="3 4"/>
+<path d="M148 34l5 4 -5 4" class="route" stroke-width="2"/>
+<g transform="translate(200 38) scale(0.67)" class="drawing">
+<path d="M-37 43L-19 21M37 43L19 21M-25 43L-12 21M25 43L12 21M-28 33H28M-33 39H33"/>
+<path d="M-12 -37L-20 -45H20L12 -37M-29 28Q-35 28 -35 21L-32 -23Q-31 -37 -18 -37H18Q31 -37 32 -23L35 21Q35 28 29 28ZM-33 18H33M-25 -19H25L27 1H-27ZM0 -19V1M-13 -31H13V-25H-13ZM-19 23H19"/>
+<path class="accent" d="M-33 7H-28M-13 7H13M28 7H33M-10 -28H10"/>
+<circle cx="-21" cy="10" r="4" class="accent"/><circle cx="21" cy="10" r="4" class="accent"/>
+<g class="detail"><path d="M-10 11H10M-10 14H10M-16 -15L-22 -8M-11 -15L-20 -5M18 -15L12 -8M23 -15L14 -5M-41 -3H-55M41 -3H55M-40 6H-49M40 6H49M-41 15H-60M41 15H60"/></g>
+</g>
+<text x="200" y="98">search_train</text>
+<circle cx="247" cy="38" r="2.5" class="node"/>
+<path d="M253 38H282" class="route" stroke-width="1.5" stroke-dasharray="3 4"/>
+<path d="M283 34l5 4 -5 4" class="route" stroke-width="2"/>
+<g transform="translate(335 38) scale(0.67)" class="drawing">
+<g transform="rotate(-10)">
+<path d="M-48 -19V-36H47V-24M-43 -36V-42H41V-36"/>
+<path d="M-54 -28H54V-4a7 7 0 0 0 0 14V34H-54V10a7 7 0 0 0 0 -14ZM-46 -21H19V27H-46V15a16 16 0 0 0 0 -24Z"/>
+<path class="detail" stroke-dasharray="3 4" d="M26 -27V33"/>
+<path d="M-39 -12H-16M-39 -7H-23M-39 14H-19M-39 19H-27M-8 17H11M-8 12H5M-8 -11H9"/>
+<path class="accent" d="M-34 3H6M2 -1L6 3 2 7"/>
+<circle cx="-35" cy="3" r="2.5" class="accent"/>
+<g class="detail"><path d="M33 -19H47M33 -16H47M33 -11H47M33 -8H47M33 -6H47M33 -1H47M33 4H47M33 8H47M33 10H47M33 13H47M33 19H47M33 21H47M33 24H47"/></g>
+</g>
+</g>
+<text x="335" y="98">book_train</text>
+</svg>
