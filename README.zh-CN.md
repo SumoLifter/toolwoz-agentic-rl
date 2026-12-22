@@ -6,7 +6,7 @@
 
 ## 续训奖励对比
 
-[同题对照与跨客户评测](README.md#同题对照与跨客户评测) · [256 token 对照图](results/benchmark-256.zh-CN.png) · [分支成绩](results/reward-continuation.json)
+[对比官方 Qwen3-8B 与跨客户评测](README.md#对比官方-qwen3-8b-与跨客户评测) · [256 token 对照图](results/benchmark-256.zh-CN.png) · [分支成绩](results/reward-continuation.json)
 
 ## 更换客户模拟器测试
 

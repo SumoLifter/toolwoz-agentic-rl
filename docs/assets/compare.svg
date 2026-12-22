@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="948" height="328" viewBox="0 0 948 328" role="img" aria-labelledby="title desc">
+<title id="title">ToolWOZ 450 tasks: Qwen3-0.6B LoRA-GRPO vs Official Qwen3-8B and Official Qwen3-0.6B</title>
+<desc id="desc">At 256 tokens per turn, Qwen3-0.6B LoRA-GRPO achieves 63.11% task success (284/450), 79.04% goal completion, and 3.32% invalid calls; with LongCat-2.5 customer 62.00% (279/450), 77.17% goal completion, and 2.44% invalid calls; Official Qwen3-8B achieves 58.22% (262/450), 73.17% goal completion, and 17.88% invalid calls. For reference, Official Qwen3-0.6B evaluated at 128 tokens per turn achieves 2.22% (10/450), 12.74% goal completion, and 37.33% invalid calls.</desc>
+<style>
+  text {font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;fill:#294d78}
+  .col-title {font-size:16px;font-weight:600;fill:#294d78}
+  .col-hint {font-size:12px;fill:#6b7a8c}
+  .model-ours {font-size:16.5px;font-weight:600;fill:#1f2937}
+  .model-base {font-size:16.5px;font-weight:500;fill:#576678}
+  .model-orig {font-size:16.5px;font-weight:500;fill:#707f91}
+  .sub {font-size:12.5px;fill:#6b7a8c}
+  .score-ours {font-family:Georgia,"Times New Roman",serif;font-size:24px;fill:#a04420}
+  .score-cross {font-family:Georgia,"Times New Roman",serif;font-size:24px;fill:#1f2937}
+  .score-base {font-family:Georgia,"Times New Roman",serif;font-size:24px;fill:#576678}
+  .score-orig {font-family:Georgia,"Times New Roman",serif;font-size:24px;fill:#7a8899}
+  .count {font-family:Georgia,"Times New Roman",serif;font-size:13.5px;fill:#6b7a8c}
+  .tick {font-size:11px;fill:#8290a0}
+  .note {font-size:11.5px;fill:#6b7a8c}
+  .rule {stroke:#ccd3dc;stroke-width:1}
+  .sep {stroke:#dde3eb;stroke-width:1;stroke-dasharray:3 3}
+  .ref {stroke:#a8b5c4;stroke-width:1;stroke-dasharray:2 3}
+  .track {stroke:#e4e8ee;stroke-width:5}
+  .bar-ours {stroke:#b84d24;stroke-width:5}
+  .bar-cross {stroke:#cf7a57;stroke-width:5}
+  .bar-base {stroke:#7e93ad;stroke-width:5}
+  .bar-orig {stroke:#a8b6c7;stroke-width:5}
+  .dot-ours {fill:#b84d24}
+  .dot-cross {fill:#cf7a57}
+  .dot-base {fill:#7e93ad}
+  .dot-orig {fill:none;stroke:#8b9bb0;stroke-width:1.6}
+  @media (prefers-color-scheme: dark) {
+    text,.col-title {fill:#adcaef}
+    .col-hint,.sub,.count,.tick,.note {fill:#93a4b8}
+    .model-ours,.score-cross {fill:#ebeff5}
+    .model-base,.score-base {fill:#a6b5c6}
+    .model-orig,.score-orig {fill:#8798ad}
+    .score-ours {fill:#ffac83}
+    .rule {stroke:#404c5e}
+    .sep {stroke:#334052}
+    .ref {stroke:#617185}
+    .track {stroke:#303b4b}
+    .bar-ours,.dot-ours {stroke:#ff9a6e;fill:#ff9a6e}
+    .bar-cross,.dot-cross {stroke:#d88e6d;fill:#d88e6d}
+    .bar-base,.dot-base {stroke:#6e88a8;fill:#6e88a8}
+    .bar-orig {stroke:#586d87}
+    .dot-orig {fill:none;stroke:#6e829c}
+  }
+</style>
+
+<!-- Column headers -->
+<text x="0" y="21" class="col-hint">450 tasks · 256 tok/turn</text>
+
+<text x="260" y="21" class="col-title">Task success</text>
+<text x="462" y="21" class="col-hint" text-anchor="end">higher ↑</text>
+
+<text x="508" y="21" class="col-title">Goal completion</text>
+<text x="710" y="21" class="col-hint" text-anchor="end">higher ↑</text>
+
+<text x="756" y="21" class="col-title">Invalid calls</text>
+<text x="946" y="21" class="col-hint" text-anchor="end">lower ↓</text>
+
+<!-- Vertical hairline dividers -->
+<path d="M485 8v288" class="rule"/>
+<path d="M733 8v288" class="rule"/>
+
+<!-- Baseline reference lines at Official Qwen3-8B (256 tok/turn group) -->
+<path d="M377.6 46v165" class="ref"/>
+<path d="M655.8 46v165" class="ref"/>
+
+<!-- ROW 1: Qwen3-0.6B LoRA-GRPO (Qwen customer) -->
+<g transform="translate(0 66)">
+  <circle cx="5" cy="-5" r="3.5" class="dot-ours"/>
+  <text x="16" y="0" class="model-ours">Qwen3-0.6B · LoRA-GRPO</text>
+  <text x="16" y="19" class="sub">Qwen3-8B customer · 447 tok</text>
+
+  <text x="260" y="1" class="score-ours">63.11%</text>
+  <text x="462" y="0" class="count" text-anchor="end">284 / 450</text>
+  <path d="M260 15h202" class="track"/>
+  <path d="M260 15h127.5" class="bar-ours"/>
+
+  <text x="508" y="1" class="score-ours">79.04%</text>
+  <path d="M508 15h202" class="track"/>
+  <path d="M508 15h159.7" class="bar-ours"/>
+
+  <!-- Invalid calls: 0..40% scale, w=190 -> 3.32% = 15.8 -->
+  <text x="756" y="1" class="score-ours">3.32%</text>
+  <text x="946" y="0" class="count" text-anchor="end">96 / 2,891</text>
+  <path d="M756 15h190" class="track"/>
+  <path d="M756 15h15.8" class="bar-ours"/>
+</g>
+
+<!-- ROW 2: Qwen3-0.6B LoRA-GRPO (LongCat-2.5 customer) -->
+<g transform="translate(0 128)">
+  <circle cx="5" cy="-5" r="3.5" class="dot-cross"/>
+  <text x="16" y="0" class="model-ours">Qwen3-0.6B · LoRA-GRPO</text>
+  <text x="16" y="19" class="sub">LongCat-2.5 customer · 507 tok</text>
+
+  <text x="260" y="1" class="score-cross">62.00%</text>
+  <text x="462" y="0" class="count" text-anchor="end">279 / 450</text>
+  <path d="M260 15h202" class="track"/>
+  <path d="M260 15h125.2" class="bar-cross"/>
+
+  <text x="508" y="1" class="score-cross">77.17%</text>
+  <path d="M508 15h202" class="track"/>
+  <path d="M508 15h155.9" class="bar-cross"/>
+
+  <!-- 2.44% / 40% * 190 = 11.6 -->
+  <text x="756" y="1" class="score-cross">2.44%</text>
+  <text x="946" y="0" class="count" text-anchor="end">74 / 3,030</text>
+  <path d="M756 15h190" class="track"/>
+  <path d="M756 15h11.6" class="bar-cross"/>
+</g>
+
+<!-- ROW 3: Official Qwen3-8B -->
+<g transform="translate(0 190)">
+  <circle cx="5" cy="-5" r="3.5" class="dot-base"/>
+  <text x="16" y="0" class="model-base">Official Qwen3-8B</text>
+  <text x="16" y="19" class="sub">Qwen3-8B customer · 575 tok</text>
+
+  <text x="260" y="1" class="score-base">58.22%</text>
+  <text x="462" y="0" class="count" text-anchor="end">262 / 450</text>
+  <path d="M260 15h202" class="track"/>
+  <path d="M260 15h117.6" class="bar-base"/>
+
+  <text x="508" y="1" class="score-base">73.17%</text>
+  <path d="M508 15h202" class="track"/>
+  <path d="M508 15h147.8" class="bar-base"/>
+
+  <!-- 17.88% / 40% * 190 = 84.9 -->
+  <text x="756" y="1" class="score-base">17.88%</text>
+  <text x="946" y="0" class="count" text-anchor="end">472 / 2,640</text>
+  <path d="M756 15h190" class="track"/>
+  <path d="M756 15h84.9" class="bar-base"/>
+</g>
+
+<!-- Subtle dashed separator indicating different per-turn budget below -->
+<path d="M0 225h946" class="sep"/>
+
+<!-- ROW 4: Official Qwen3-0.6B (128 tok/turn reference) -->
+<g transform="translate(0 258)">
+  <circle cx="5" cy="-5" r="3.2" class="dot-orig"/>
+  <text x="16" y="0" class="model-orig">Official Qwen3-0.6B*</text>
+  <text x="16" y="19" class="sub">128 tok/turn · 406 tok</text>
+
+  <!-- 2.22% of 202 = 4.5 -->
+  <text x="260" y="1" class="score-orig">2.22%</text>
+  <text x="462" y="0" class="count" text-anchor="end">10 / 450</text>
+  <path d="M260 15h202" class="track"/>
+  <path d="M260 15h4.5" class="bar-orig"/>
+
+  <!-- 12.74% of 202 = 25.7 -->
+  <text x="508" y="1" class="score-orig">12.74%</text>
+  <path d="M508 15h202" class="track"/>
+  <path d="M508 15h25.7" class="bar-orig"/>
+
+  <!-- 37.33% / 40% * 190 = 177.3 -->
+  <text x="756" y="1" class="score-orig">37.33%</text>
+  <text x="946" y="0" class="count" text-anchor="end">551 / 1,476</text>
+  <path d="M756 15h190" class="track"/>
+  <path d="M756 15h177.3" class="bar-orig"/>
+</g>
+
+<!-- Bottom scale ticks -->
+<text x="260" y="296" class="tick">0%</text>
+<text x="462" y="296" class="tick" text-anchor="end">100%</text>
+
+<text x="508" y="296" class="tick">0%</text>
+<text x="710" y="296" class="tick" text-anchor="end">100%</text>
+
+<text x="756" y="296" class="tick">0%</text>
+<text x="946" y="296" class="tick" text-anchor="end">40%</text>
+
+<!-- Self-contained honest footnote -->
+<text x="0" y="321" class="note">* Official Qwen3-0.6B was evaluated at a 128-token per-turn cap (135/450 tasks hit the output limit); top three rows used 256 tokens/turn.</text>
+</svg>

@@ -11,7 +11,11 @@
   <a href="docs/reproduce.md">Guide</a> · <a href="src/grpo_three.py">Training</a>
 </p>
 
-**Ask for the passenger count or book the tickets?** We train Qwen3-0.6B on ToolWOZ to make that choice across multiple turns. The assistant learns from demonstrations, then interacts with a simulated traveler and uses tool results to decide what to do next.
+We train a **0.6B** multi-turn travel assistant on ToolWOZ with full-parameter SFT and online LoRA-GRPO. On the 450 official test tasks:
+
+- **Outperforms official 8B**: reaches **63.11%** whole-task success under matched settings, ahead of official Qwen3-8B (**58.22%**) with less than 1/5 the invalid calls.
+- **Large RL gain**: online GRPO lifts task success from **25.56% (SFT) to 62.44%** (+166 tasks solved).
+- **Generalizes across customers**: switching to an unseen LongCat-2.5 customer simulator still achieves **62.00%**.
 
 ## Evaluation
 
@@ -22,7 +26,9 @@
   </picture>
 </p>
 
-After online LoRA-GRPO, the assistant solved **166 more tasks** than after full-parameter SFT. Task success rose **from 25.56% to 62.44%**. All three runs used the same 450 tasks, a Qwen3-8B customer and a 128-token limit per assistant action. Success requires matching every tool goal in a task.
+Online LoRA-GRPO solved **166 more tasks** than full-parameter SFT, lifting mean goal completion from 51.26% to **78.63%**.
+
+All three runs used the same 450 official test tasks, a Qwen3-8B customer and a 128-token action cap; success requires matching every tool goal.
 
 <details>
 <summary><strong>Results by checkpoint and selection procedure</strong></summary>
@@ -48,36 +54,17 @@ Invalid tool calls fell from 182 out of 3,231 after SFT to 107 out of 2,956 at r
 
 </details>
 
-## One trip, three tools
-
-In development task `PMUL4870`, the traveler wants a moderately priced guesthouse with free parking and three train tickets from Cambridge to Norwich, arriving by 9:45 am on Tuesday.
+## Comparing Assistants and Customers
 
 <p align="center">
   <picture>
-    <source media="(max-width: 640px)" srcset="docs/assets/itinerary-mobile.svg">
-    <img src="docs/assets/itinerary.svg" width="100%" alt="The three tool goals in PMUL4870 are to find accommodation, look up a train and book tickets.">
+    <source media="(max-width: 640px)" srcset="docs/assets/compare-mobile.svg">
+    <img src="docs/assets/compare.svg" width="100%" alt="ToolWOZ 450-task comparison: at 256 tokens per turn, Qwen3-0.6B LoRA-GRPO reaches 63.11% (62.00% with LongCat-2.5 customer) vs. 58.22% for Official Qwen3-8B; Official Qwen3-0.6B at 128 tokens per turn is 2.22%.">
   </picture>
 </p>
 
-The assistant searched for accommodation once, replied to the traveler, then found a train and booked tickets. It met **all three tool goals**. How can we teach it when to move on to the next request?
-
-We started two runs from the same B24 weights, reset both optimizers and trained on 312 tasks in the same order. The control used goal completion alone. The second run added a reward for solving the entire task and penalized consecutive calls to the same tool with identical arguments and results when no customer message intervened.
-
-At B63, the second run solved **36 of 64** fixed development tasks, up from **30** in the control. The share of repeated calls fell **from 41.6% to 14.3%**.
-
-## Training
-
-1. **Learn tool use from demonstrations.** We selected 630 scenarios from public JOSH demonstrations and replayed tool calls in ToolWOZ. Full-parameter SFT applied loss only to assistant replies, tool calls and end tokens. We selected the epoch on 48 separate demonstrations.
-2. **Sample four dialogues per task.** One V100 served the Qwen3-8B customer and three trained the assistant. Each batch contained eight tasks. GRPO compared the four dialogues for each task and updated only the assistant’s LoRA parameters.
-3. **Reward verified repairs.** The repair branch weighted goal completion at 80% and whole-task success at 20%. After normalizing scores within each group, we adjusted the advantage of individual actions. Repeating a rejected request incurred a penalty. A correction that preserved the traveler’s constraints and made verifiable progress earned a bonus.
-
-[Demonstrations](src/demonstrations.py) · [Rollouts](src/rollout.py) · [Rewards](src/rewards.py) · [Repairs](src/repair_reward.py) · [GRPO loss](src/objective.py)
-
-## Comparing assistants and customers
-
-**How does the trained assistant compare with Qwen3-8B?** We gave both assistants a 256-token action limit, a 4,096-token context and the same Qwen3-8B customer model. The trained 0.6B repair checkpoint at B247 solved **284/450 tasks (63.11%)** and the original Qwen3-8B assistant solved **262/450 (58.22%)**. In this run, the smaller model solved 22 more tasks and averaged 447 output tokens per dialogue, compared with 575 for the 8B assistant.
-
-**What happens with a different customer?** We kept the same 0.6B assistant and tools and used LongCat-2.5 as the customer. The assistant solved **279/450 tasks (62.00%)**. In `MUL0370`, the traveler suggested a second time when the first choice was unavailable. The assistant used that time to book and met every tool goal.
+- **vs. Official Qwen3-8B (256 tok/turn)**: 0.6B solved **22 more tasks**, generated shorter replies (447 vs. 575 tok) and used **2.54 vs. 17.68 GiB** peak GPU memory.
+- **With LongCat-2.5 customer**: still solved **279/450 tasks (62.00%)**, adapting cleanly when the traveler changed plans mid-dialogue (e.g., `MUL0370`).
 
 [Case studies in Chinese](docs/cross-customer-analysis.zh-CN.md) · [All 450 paired outcomes](results/cross-customer.json) · [Output limits](results/output-limit.png)
 
@@ -95,15 +82,39 @@ At B63, the second run solved **36 of 64** fixed development tasks, up from **30
 
 Both 0.6B branches resumed from B135. The 40% branch combined 60% goal completion with 40% whole-task success and retained the strict action penalties. At B303 it averaged 419.4 output tokens per task and made 53 invalid calls out of 2,707 **(1.96%)**.
 
-The first five runs used a Qwen3-8B customer with a 256-token limit and three assistant workers. The last used LongCat-2.5 with a 1,024-token customer limit including reasoning and two assistant workers. Output length counts all assistant tokens generated in a dialogue.
+The first five runs used a Qwen3-8B customer with a 256-token limit and three assistant workers. The last used LongCat-2.5 with a 1,024-token customer limit including reasoning and two assistant workers. In the chart above, `Official Qwen3-0.6B*` was evaluated at a 128-token per-turn cap (135/450 tasks hit the output limit).
 
 [Branch comparison in Chinese](results/benchmark-256.zh-CN.png) · [Full results and timing](results/reward-continuation.json) · [Output limits and batching](results/output-limit.json)
 
 </details>
 
+## One trip, three tools
+
+In development task `PMUL4870`, the traveler wants a moderately priced guesthouse with free parking and three train tickets from Cambridge to Norwich, arriving by 9:45 am on Tuesday.
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 640px)" srcset="docs/assets/itinerary-mobile.svg">
+    <img src="docs/assets/itinerary.svg" width="100%" alt="The three tool goals in PMUL4870 are to find accommodation, look up a train and book tickets.">
+  </picture>
+</p>
+
+- **Before**: the control policy trained on goal completion alone repeated the same hotel search 8 times until hitting the loop cap, meeting only 1 of 3 goals.
+- **After**: adding whole-task reward and repeated-call penalties taught it to search once, then find and book the train—meeting **all 3 goals**.
+
+In a same-start (B24), 312-task A/B run, fixed 64-task development success rose from **30 to 36 tasks**, and repeated tool calls dropped from **41.6% to 14.3%**.
+
+## Training
+
+1. **Full-parameter SFT**: replay 630 leakage-screened public JOSH demonstrations in ToolWOZ, computing loss only on assistant replies, tool calls and end tokens.
+2. **Online LoRA-GRPO**: serve the Qwen3-8B customer on one V100 and train on three; sample 8 tasks × 4 dialogues per batch and update only `q_proj` / `v_proj` LoRA (`r=16`).
+3. **Action-level repair rewards**: weight goal completion (80%) and whole-task success (20%), then adjust action advantages after group normalization—penalizing unprompted repeats and unchanged retries after rejection while rewarding verified corrections.
+
+[Demonstrations](src/demonstrations.py) · [Rollouts](src/rollout.py) · [Rewards](src/rewards.py) · [Repairs](src/repair_reward.py) · [GRPO loss](src/objective.py)
+
 ## Training curves
 
-The SFT checkpoint solved 24 of the 64 fixed development tasks. Both reward branches solved **49 tasks** at B247.
+On the 64 fixed development tasks, whole-task success rose from **24 (SFT)** to **49 at B247 (87.63% mean goal completion)** across both reward branches.
 
 <details>
 <summary><strong>Development and rollout curves with Chinese labels</strong></summary>
@@ -120,7 +131,7 @@ Each batch contains 32 dialogues. The plots below show five-batch moving average
 
 ## Reproduce
 
-The [reproduction guide](docs/reproduce.md) covers upstream data and weights, screening, SFT, customer serving, online GRPO and evaluation. The repository provides code, configuration and evaluation statistics for a fresh run. Evaluating a historical checkpoint requires its weights separately.
+Follow the [reproduction guide](docs/reproduce.md) to prepare upstream data and model weights, then run leakage screening, SFT, customer serving, online GRPO and evaluation.
 
 [Data screening](src/leakage.py) · [Configuration](configs/online.json) · [SFT](src/sft.py) · [GRPO](src/grpo_three.py) · [Paired analysis](src/analyze_final_benchmark.py)
 
