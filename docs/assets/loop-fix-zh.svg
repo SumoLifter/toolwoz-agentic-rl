@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="948" height="242" viewBox="0 0 948 242" role="img" aria-labelledby="title desc">
+<title id="title">ToolWOZ 死循环根因诊断与单步负优势效果</title>
+<desc id="desc">标准 GRPO 中 27.3%（394/1,441）的重复工具调用获得正优势。对重复与报错步骤单独覆写为负优势后，64 题 A/B 重复调用由 195 降至 56（-71%），450 题死循环失败由 221 降至 29（-87%），64 题留出验证集通过数升至 49 题。</desc>
+<style>
+  svg {
+    --ink:#1f2937;
+    --navy:#294d78;
+    --navy-bg:#eef3f9;
+    --navy-stroke:#c2d2e6;
+    --muted:#526173;
+    --rust:#a04420;
+    --accent:#b84d24;
+    --rust-bg:#fdf2eb;
+    --rust-stroke:#e6c2b0;
+    --rule:#ccd3dc;
+    --track:#e4e8ee;
+  }
+  @media (prefers-color-scheme: dark) {
+    svg {
+      --ink:#ebeff5;
+      --navy:#adcaef;
+      --navy-bg:#19283c;
+      --navy-stroke:#344e70;
+      --muted:#a6b5c6;
+      --rust:#ffac83;
+      --accent:#ff9a6e;
+      --rust-bg:#35221a;
+      --rust-stroke:#664030;
+      --rule:#404c5e;
+      --track:#303b4b;
+    }
+  }
+  .sans {font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",Arial,sans-serif}
+  .serif {font-family:Georgia,"Times New Roman",serif;font-variant-numeric:tabular-nums}
+</style>
+
+<path d="M2 20H28" stroke="var(--accent)" stroke-width="2.4"/>
+<text x="38" y="25" class="sans" fill="var(--navy)" font-size="14" font-weight="600" letter-spacing="1">信用分配 · 出错步骤单步负优势</text>
+<text x="944" y="25" text-anchor="end" class="sans" fill="var(--muted)" font-size="14">450 题死循环失败：<tspan fill="var(--rust)" font-weight="600">221 → 29</tspan></text>
+<path d="M2 42H946" stroke="var(--rule)"/>
+
+<!-- Panel 1: 死循环根因 -->
+<g>
+  <text x="4" y="72" class="sans" fill="var(--navy)" font-size="16.5" font-weight="600">标准 GRPO 为何死循环</text>
+  <text x="4" y="138" class="serif" fill="var(--rust)" font-size="52">27.3%</text>
+  <text x="4" y="165" class="sans" fill="var(--ink)" font-size="14" font-weight="500">394 / 1,441 次重复工具调用</text>
+  <text x="4" y="186" class="sans" fill="var(--muted)" font-size="13">随高分对话搭便车获正优势（A &gt; 0）</text>
+
+  <rect x="4" y="205" width="276" height="7" rx="3.5" fill="var(--track)"/>
+  <rect x="4" y="205" width="75" height="7" rx="3.5" fill="var(--accent)"/>
+  <text x="4" y="229" class="sans" fill="var(--rust)" font-size="12" font-weight="600">27.3% 被正向强化</text>
+  <text x="280" y="229" text-anchor="end" class="sans" fill="var(--muted)" font-size="12">72.7% A ≤ 0</text>
+</g>
+
+<path d="M302 58v174" stroke="var(--rule)"/>
+
+<!-- Panel 2: 单步负优势覆写 -->
+<g>
+  <text x="324" y="72" class="sans" fill="var(--navy)" font-size="16.5" font-weight="600">单步负优势覆写</text>
+  <text x="620" y="72" text-anchor="end" class="sans" fill="var(--muted)" font-size="12.5">整段优势 A &gt; 0</text>
+
+  <rect x="324" y="92" width="138" height="44" rx="6" fill="var(--navy-bg)" stroke="var(--navy-stroke)"/>
+  <text x="393" y="110" text-anchor="middle" class="sans" fill="var(--navy)" font-size="12.5" font-weight="600">正常查房</text>
+  <text x="393" y="128" text-anchor="middle" class="serif" fill="var(--ink)" font-size="13">保留 A</text>
+
+  <path d="M466 114H478m-4 -3.5 4 3.5-4 3.5" fill="none" stroke="var(--muted)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="482" y="92" width="138" height="44" rx="6" fill="var(--rust-bg)" stroke="var(--rust-stroke)"/>
+  <text x="551" y="110" text-anchor="middle" class="sans" fill="var(--rust)" font-size="12.5" font-weight="600">重复 / 参数报错</text>
+  <text x="551" y="128" text-anchor="middle" class="serif" fill="var(--rust)" font-size="13" font-weight="700">min(A,0) − 0.1</text>
+
+  <rect x="324" y="148" width="138" height="44" rx="6" fill="var(--rust-bg)" stroke="var(--rust-stroke)"/>
+  <text x="393" y="166" text-anchor="middle" class="sans" fill="var(--rust)" font-size="12.5" font-weight="600">拒后原样重试</text>
+  <text x="393" y="184" text-anchor="middle" class="serif" fill="var(--rust)" font-size="13" font-weight="700">min(A,0) − 0.2</text>
+
+  <path d="M466 170H478m-4 -3.5 4 3.5-4 3.5" fill="none" stroke="var(--muted)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="482" y="148" width="138" height="44" rx="6" fill="var(--navy-bg)" stroke="var(--navy-stroke)"/>
+  <text x="551" y="166" text-anchor="middle" class="sans" fill="var(--navy)" font-size="12.5" font-weight="600">有效修正</text>
+  <text x="551" y="184" text-anchor="middle" class="sans" fill="var(--ink)" font-size="12">上限 &lt; ½ 首次惩罚</text>
+
+  <text x="324" y="213" class="sans" fill="var(--muted)" font-size="12">终局得分 = <tspan fill="var(--navy)" font-weight="600">0.8</tspan> 目标完成 + <tspan fill="var(--navy)" font-weight="600">0.2</tspan> 整单成功</text>
+  <text x="324" y="231" class="sans" fill="var(--muted)" font-size="12">同组同分时仍保留有效梯度（覆盖 59 组）</text>
+</g>
+
+<path d="M642 58v174" stroke="var(--rule)"/>
+
+<!-- Panel 3: 实测效果 -->
+<g>
+  <text x="664" y="72" class="sans" fill="var(--navy)" font-size="16.5" font-weight="600">实测收益</text>
+
+  <text x="664" y="109" class="sans" fill="var(--ink)" font-size="14" font-weight="500">重复调用（64 题 A/B）</text>
+  <text x="900" y="109" text-anchor="end" class="serif" fill="var(--ink)" font-size="15.5"><tspan fill="var(--muted)">195 → </tspan>56</text>
+  <text x="944" y="109" text-anchor="end" class="sans" fill="var(--rust)" font-size="14" font-weight="700">−71%</text>
+  <rect x="664" y="119" width="280" height="6" rx="3" fill="var(--track)"/>
+  <rect x="664" y="119" width="80" height="6" rx="3" fill="var(--accent)"/>
+
+  <text x="664" y="160" class="sans" fill="var(--ink)" font-size="14" font-weight="500">死循环失败（450 测试）</text>
+  <text x="900" y="160" text-anchor="end" class="serif" fill="var(--ink)" font-size="15.5"><tspan fill="var(--muted)">221 → </tspan>29</text>
+  <text x="944" y="160" text-anchor="end" class="sans" fill="var(--rust)" font-size="14" font-weight="700">−87%</text>
+  <rect x="664" y="170" width="280" height="6" rx="3" fill="var(--track)"/>
+  <rect x="664" y="170" width="37" height="6" rx="3" fill="var(--accent)"/>
+
+  <text x="664" y="211" class="sans" fill="var(--ink)" font-size="14" font-weight="500">留出验证集通过（/ 64）</text>
+  <text x="900" y="211" text-anchor="end" class="serif" fill="var(--ink)" font-size="15.5"><tspan fill="var(--muted)">24 → </tspan>49</text>
+  <text x="944" y="211" text-anchor="end" class="sans" fill="var(--navy)" font-size="14" font-weight="700">+25</text>
+  <rect x="664" y="221" width="280" height="6" rx="3" fill="var(--track)"/>
+  <rect x="664" y="221" width="214" height="6" rx="3" fill="var(--navy)"/>
+</g>
+</svg>

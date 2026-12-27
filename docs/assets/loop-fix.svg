@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="948" height="242" viewBox="0 0 948 242" role="img" aria-labelledby="title desc">
+<title id="title">ToolWOZ loop diagnosis and per-step negative advantage impact</title>
+<desc id="desc">Under standard GRPO, 27.3% (394 of 1,441) of repeated tool calls received positive advantage. Overwriting repeated or invalid steps to min(A,0) minus 0.1 or 0.2 cut repeated calls in the 64-task A/B from 195 to 56 (-71%), loop failures on 450 test tasks from 221 to 29 (-87%), and lifted held-out success from 24 to 49 of 64.</desc>
+<style>
+  svg {
+    --ink:#1f2937;
+    --navy:#294d78;
+    --navy-bg:#eef3f9;
+    --navy-stroke:#c2d2e6;
+    --muted:#526173;
+    --rust:#a04420;
+    --accent:#b84d24;
+    --rust-bg:#fdf2eb;
+    --rust-stroke:#e6c2b0;
+    --rule:#ccd3dc;
+    --track:#e4e8ee;
+  }
+  @media (prefers-color-scheme: dark) {
+    svg {
+      --ink:#ebeff5;
+      --navy:#adcaef;
+      --navy-bg:#19283c;
+      --navy-stroke:#344e70;
+      --muted:#a6b5c6;
+      --rust:#ffac83;
+      --accent:#ff9a6e;
+      --rust-bg:#35221a;
+      --rust-stroke:#664030;
+      --rule:#404c5e;
+      --track:#303b4b;
+    }
+  }
+  .sans {font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+  .serif {font-family:Georgia,"Times New Roman",serif;font-variant-numeric:tabular-nums}
+</style>
+
+<!-- Header -->
+<path d="M2 20H28" stroke="var(--accent)" stroke-width="2.4"/>
+<text x="38" y="25" class="sans" fill="var(--navy)" font-size="14" font-weight="600" letter-spacing="1.2">CREDIT ASSIGNMENT · PER-STEP NEGATIVE ADVANTAGE</text>
+<text x="944" y="25" text-anchor="end" class="sans" fill="var(--muted)" font-size="14">450-Task Loop Failures: <tspan fill="var(--rust)" font-weight="600">221 → 29</tspan></text>
+<path d="M2 42H946" stroke="var(--rule)"/>
+
+<!-- Panel 1: Why Standard GRPO Loops -->
+<g>
+  <text x="4" y="72" class="sans" fill="var(--navy)" font-size="17" font-weight="600">Why Standard GRPO Loops</text>
+  <text x="4" y="138" class="serif" fill="var(--rust)" font-size="52">27.3%</text>
+  <text x="4" y="164" class="sans" fill="var(--ink)" font-size="14" font-weight="500">394 / 1,441 repeated calls</text>
+  <text x="4" y="185" class="sans" fill="var(--muted)" font-size="13">rode positive advantage (A &gt; 0)</text>
+
+  <rect x="4" y="205" width="276" height="7" rx="3.5" fill="var(--track)"/>
+  <rect x="4" y="205" width="75" height="7" rx="3.5" fill="var(--accent)"/>
+  <text x="4" y="229" class="sans" fill="var(--rust)" font-size="12" font-weight="600">27.3% reinforced</text>
+  <text x="280" y="229" text-anchor="end" class="sans" fill="var(--muted)" font-size="12">72.7% A ≤ 0</text>
+</g>
+
+<path d="M302 58v174" stroke="var(--rule)"/>
+
+<!-- Panel 2: Per-Step Advantage Override -->
+<g>
+  <text x="324" y="72" class="sans" fill="var(--navy)" font-size="17" font-weight="600">Per-Step Override</text>
+  <text x="620" y="72" text-anchor="end" class="sans" fill="var(--muted)" font-size="12.5">Dialogue A &gt; 0</text>
+
+  <!-- Step 1 -->
+  <rect x="324" y="92" width="138" height="44" rx="6" fill="var(--navy-bg)" stroke="var(--navy-stroke)"/>
+  <text x="393" y="110" text-anchor="middle" class="sans" fill="var(--navy)" font-size="12.5" font-weight="600">Find Hotel</text>
+  <text x="393" y="127" text-anchor="middle" class="serif" fill="var(--ink)" font-size="13">keep A</text>
+
+  <path d="M466 114H478m-4 -3.5 4 3.5-4 3.5" fill="none" stroke="var(--muted)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Step 2 -->
+  <rect x="482" y="92" width="138" height="44" rx="6" fill="var(--rust-bg)" stroke="var(--rust-stroke)"/>
+  <text x="551" y="110" text-anchor="middle" class="sans" fill="var(--rust)" font-size="12.5" font-weight="600">Repeat / Error</text>
+  <text x="551" y="127" text-anchor="middle" class="serif" fill="var(--rust)" font-size="13" font-weight="700">min(A,0) − 0.1</text>
+
+  <!-- Step 3 -->
+  <rect x="324" y="148" width="138" height="44" rx="6" fill="var(--rust-bg)" stroke="var(--rust-stroke)"/>
+  <text x="393" y="166" text-anchor="middle" class="sans" fill="var(--rust)" font-size="12.5" font-weight="600">Unchanged Retry</text>
+  <text x="393" y="183" text-anchor="middle" class="serif" fill="var(--rust)" font-size="13" font-weight="700">min(A,0) − 0.2</text>
+
+  <path d="M466 170H478m-4 -3.5 4 3.5-4 3.5" fill="none" stroke="var(--muted)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Step 4 -->
+  <rect x="482" y="148" width="138" height="44" rx="6" fill="var(--navy-bg)" stroke="var(--navy-stroke)"/>
+  <text x="551" y="166" text-anchor="middle" class="sans" fill="var(--navy)" font-size="12.5" font-weight="600">Valid Repair</text>
+  <text x="551" y="183" text-anchor="middle" class="serif" fill="var(--ink)" font-size="12.5">bonus &lt; ½ pen.</text>
+
+  <text x="324" y="213" class="sans" fill="var(--muted)" font-size="12">Reward = <tspan fill="var(--navy)" font-weight="600">0.8</tspan> goal + <tspan fill="var(--navy)" font-weight="600">0.2</tspan> full task</text>
+  <text x="324" y="231" class="sans" fill="var(--muted)" font-size="12">Active gradients even on 4-way ties (59 groups)</text>
+</g>
+
+<path d="M642 58v174" stroke="var(--rule)"/>
+
+<!-- Panel 3: Measured Impact -->
+<g>
+  <text x="664" y="72" class="sans" fill="var(--navy)" font-size="17" font-weight="600">Measured Impact</text>
+
+  <!-- Repeated calls A/B -->
+  <text x="664" y="109" class="sans" fill="var(--ink)" font-size="14" font-weight="500">Repeated Calls (64 A/B)</text>
+  <text x="900" y="109" text-anchor="end" class="serif" fill="var(--ink)" font-size="15.5"><tspan fill="var(--muted)">195 → </tspan>56</text>
+  <text x="944" y="109" text-anchor="end" class="sans" fill="var(--rust)" font-size="14" font-weight="700">−71%</text>
+  <rect x="664" y="119" width="280" height="6" rx="3" fill="var(--track)"/>
+  <rect x="664" y="119" width="80" height="6" rx="3" fill="var(--accent)"/>
+
+  <!-- Loop failures 450 -->
+  <text x="664" y="160" class="sans" fill="var(--ink)" font-size="14" font-weight="500">Loop Failures (450 Test)</text>
+  <text x="900" y="160" text-anchor="end" class="serif" fill="var(--ink)" font-size="15.5"><tspan fill="var(--muted)">221 → </tspan>29</text>
+  <text x="944" y="160" text-anchor="end" class="sans" fill="var(--rust)" font-size="14" font-weight="700">−87%</text>
+  <rect x="664" y="170" width="280" height="6" rx="3" fill="var(--track)"/>
+  <rect x="664" y="170" width="37" height="6" rx="3" fill="var(--accent)"/>
+
+  <!-- Held-out solved -->
+  <text x="664" y="211" class="sans" fill="var(--ink)" font-size="14" font-weight="500">Held-Out Solved (/ 64)</text>
+  <text x="900" y="211" text-anchor="end" class="serif" fill="var(--ink)" font-size="15.5"><tspan fill="var(--muted)">24 → </tspan>49</text>
+  <text x="944" y="211" text-anchor="end" class="sans" fill="var(--navy)" font-size="14" font-weight="700">+25</text>
+  <rect x="664" y="221" width="280" height="6" rx="3" fill="var(--track)"/>
+  <rect x="664" y="221" width="214" height="6" rx="3" fill="var(--navy)"/>
+</g>
+</svg>
